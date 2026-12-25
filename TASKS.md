@@ -33,12 +33,6 @@ _Nothing in progress._
 
 ## To Do
 
-### VZ-2 · Test the daily goals, gift and word
-`test` · `P1` · `S` · QA · depends on: —
-- [ ] three goals a day, never two of one kind; a new day resets them
-- [ ] one gift a day; a clock turned back gives nothing; a missed day keeps the step
-- [ ] letters are taken in order and the word pays once
-
 ### VZ-3 · Test purchases and upgrades
 `test` · `P1` · `XS` · QA · depends on: —
 - [ ] nothing is bought twice or without enough drams; prices follow the level; `perks()` matches `garage.py`
@@ -91,8 +85,7 @@ _Nothing in progress._
 
 ### VZ-41 · Contract with Yandex Games
 `ops` · `P1` · `XS` · YANDEX · `owner` (contract and bank details) · depends on: —
-- [ ] payout details are sent in the partner interface of the Yandex Advertising Network (Documents → Change banking details, or
-      Settings → Payouts)
+- [x] payout details are sent in the partner interface of the Yandex Advertising Network
 - [ ] the offer is accepted before the trial period of two months ends: after it ads stop until it is
 
 ### VZ-15 · Draft on Yandex Games

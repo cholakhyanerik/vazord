@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/).
 
+## [0.1.6] - 2026-12-25
+
+### Added
+- Tests of the daily goals, the gift, the ad gifts and the word of the day, with the real content of the game (VZ-2).
+
 ## [0.1.5] - 2026-12-25
 
 ### Fixed
