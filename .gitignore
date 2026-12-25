@@ -9,8 +9,36 @@ wheels/
 # Virtual environments
 .venv
 
-# База рекордов и сборка
+# Leaderboard, builds and caches
 data/
-dist/
 .pytest_cache/
 .ruff_cache/
+
+# Secrets and keys: never commit
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+
+# Node and Cloudflare (deploy/)
+node_modules/
+.wrangler/
+
+# Personal Claude Code settings
+.claude/settings.local.json
+CLAUDE.local.md
+.mcp.json
+
+# Editors, system, scratch
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.log

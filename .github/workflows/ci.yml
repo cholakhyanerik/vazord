@@ -1,0 +1,43 @@
+# One short job (CLAUDE.md, rule 11): the repository is private and every started minute counts.
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths: &code
+      - "src/**"
+      - "tests/**"
+      - "studio/*.py"
+      - ".claude/**"
+      - ".github/workflows/**"
+      - "CLAUDE.md"
+      - "TASKS.md"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".python-version"
+  pull_request:
+    paths: *code
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: true
+      - run: uv sync --locked
+      - run: uv run ruff check --output-format github
+      - run: uv run ruff format --check
+      - run: uv run pytest -q

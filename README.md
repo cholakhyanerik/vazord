@@ -1,188 +1,132 @@
 # Վազորդ (Vazord)
 
-Браузерный 3D-раннер по Еревану. Три полосы, прыжки, подкаты, драмы на дороге и Арарат на горизонте. Работает на компьютере и на телефоне.
+A 3D endless runner through Yerevan that plays in the browser, on a computer and on a phone.
 
-Шесть карт с реалистичными улицами: дома из туфа, вывески на армянском, платаны, Опера, Каскад, часы на площади, Арарат. Свет на зданиях просчитан заранее, как в кино, поэтому картинка живая, а телефону легко. Каждого персонажа можно прокачать, и обновки на нём видны.
+- Three lanes, jumps, slides, dram coins and Mount Ararat on the horizon.
+- Six maps with real places: tuff houses, Armenian signs, plane trees, the Opera, the Cascade, Republic Square.
+- Light on the buildings is calculated in advance, so the picture is rich and easy for a phone.
+- Three characters with their own talents; every upgrade is visible on them.
+- Armenian, Russian and English.
 
-## План запуска
+> Status: **0.1.1**. The game works; the release on Yandex Games and on vazord.com is being prepared. See [TASKS.md](TASKS.md).
 
-Решено 24 декабря 2026: **сначала Яндекс Игры, потом свой сайт.** На площадке уже есть игроки и реклама, на свой домен их придётся приводить самим.
+## Start
 
-### Шаг 1. Яндекс Игры
+Only [uv](https://docs.astral.sh/uv/) is needed; it installs Python 3.15 by itself.
 
-Готово в коде:
-
-- [x] SDK, язык игрока, пауза и тишина по просьбе площадки
-- [x] видео за награду вместо заглушки
-- [x] сохранения в облаке: прогресс переходит между устройствами
-- [x] архив для загрузки: `uv run vazord --yandex` → `dist/vazord-yandex.zip`
-
-Осталось сделать:
-
-- [ ] завести аккаунт в [Консоли разработчика](https://games.yandex.ru/console)
-- [ ] создать черновик и загрузить архив, включить в нём облачные сохранения
-- [ ] заполнить карточку: название, описание, «Как играть», категории, иконка, обложка, скриншоты, возрастной рейтинг. Для иконки и обложки скриншоты не подходят
-- [ ] открыть игру с debug-панелью и проверить язык (ru, hy, en), паузу, все три рекламы, сохранение после перезагрузки
-- [ ] проверить на своём телефоне: плавность, звук, свайпы
-- [ ] подключить монетизацию и заполнить реквизиты для выплат в Армению
-- [ ] отправить на модерацию
-- [ ] две-три недели смотреть, возвращаются ли игроки на следующий день. Если нет, сначала улучшать игру, а не добавлять рекламу
-
-### Шаг 2. Свой сайт
-
-- [ ] купить vazord.com. На 25 декабря 2026 он был свободен
-- [ ] собрать `uv run vazord --export dist/site --ads off` и выложить папку на статический хостинг
-- [ ] давать ссылку в соцсетях и друзьям
-- [ ] когда появятся постоянные игроки, подать заявку в Google H5 Games Ads
-
-### Потом
-
-- CrazyGames: заработок включают только после пробного запуска с хорошими показателями.
-- Poki не подходит, пока игра стоит где-то ещё: им нужен веб-эксклюзив.
-
-### Правила
-
-- Реклама только за награду и только по нажатию игрока. Рекламу между забегами пока не ставим. Ролик при запуске Яндекс Игры показывают сами.
-- В названии, описании и ключевых словах не упоминать Subway Surfers и другие чужие марки.
-- Название одинаковое в игре и в карточке: Vazord, по-армянски «Վազորդ», по-русски «Вазорд». Это значит «бегун».
-
-## Запуск
-
-Нужен только [uv](https://docs.astral.sh/uv/), Python 3.15 он поставит сам.
-
-```
+```bash
 uv sync
 uv run vazord
 ```
 
-Игра откроется на http://localhost:8000. В консоли появится и второй адрес: по нему игру можно открыть с телефона в той же сети Wi-Fi. Если телефон не подключается, разреши Python доступ к частной сети в брандмауэре Windows.
+- The game opens at http://localhost:8000.
+- The console also shows an address for a phone in the same Wi-Fi. If the phone cannot connect, allow Python on private networks in
+  the Windows firewall.
 
-| Команда | Что делает |
+| Command | What it does |
 | --- | --- |
-| `uv run vazord --port 9000` | другой порт |
-| `uv run vazord --debug` | перезапуск при изменении кода |
-| `uv run vazord --yandex` | архив для Яндекс Игр |
-| `uv run vazord --export dist/site` | версия без сервера для любого статического хостинга |
-| `uv run vazord --ads off` | без рекламных кнопок |
-| `uv run pytest` | проверки |
-| `uv run ruff check .` | линтер |
+| `uv run vazord --port 9000` | another port |
+| `uv run vazord --host 127.0.0.1` | only this computer |
+| `uv run vazord --debug` | restarts when the code changes |
+| `uv run vazord --yandex` | the archive for Yandex Games, `dist/vazord-yandex.zip` |
+| `uv run vazord --export dist/site --ads off` | a version without a server, for any static host |
+| `uv run pytest` | tests |
+| `uv run ruff check .` | linter |
 
-## Управление
+## Controls
 
-| | Компьютер | Телефон |
+| | Computer | Phone |
 | --- | --- | --- |
-| Сменить полосу | ← → или A D | свайп влево, вправо |
-| Прыжок | ↑, W или пробел | свайп вверх |
-| Подкат | ↓ или S | свайп вниз |
-| Пауза | P или Esc | кнопка |
+| Change lane | ← → or A D | swipe left, right |
+| Jump | ↑, W or space | swipe up |
+| Slide | ↓ or S | swipe down |
+| Pause | P or Esc | button |
 
-Подкат в воздухе быстро опускает на землю. Лобовой удар заканчивает забег. Удар боком прощается один раз в шесть секунд, с прокачкой защиты — чаще.
+- A slide in the air brings you down fast.
+- A head-on hit ends the run. A side hit is forgiven once in six seconds, more often with armour.
+- The magnet pulls coins, coffee doubles the score, the flying lavash saves you from one crash.
 
-Бонусы: магнит притягивает монеты, кофе в джезве удваивает очки, лаваш-самолёт спасает от одного столкновения.
+## Maps
 
-## Карты
-
-| Карта | Цена | Драмы | Скорость | Что впереди |
+| Map | Price | Drams | Speed | Ahead |
 | --- | --- | --- | --- | --- |
-| Весь центр: Каскад → Опера → Северный проспект → Площадь Республики | сразу | ×1 | ×1 | Арарат |
-| Площадь Республики | сразу | ×1 | ×1 | Арарат |
-| Северный проспект | 400 ֏ | ×1,15 | ×1 | Опера |
-| Опера | 800 ֏ | ×1,25 | ×1,04 | Каскад |
-| Проспект Маштоца | 1400 ֏ | ×1,4 | ×1,06 | Матенадаран |
-| Каскад вечером | 2200 ֏ | ×1,6 | ×1,12 | Каскад |
+| City centre: Cascade → Opera → Northern Avenue → Republic Square | free | ×1 | ×1 | Ararat |
+| Republic Square | free | ×1 | ×1 | Ararat |
+| Northern Avenue | 400 ֏ | ×1.15 | ×1 | the Opera |
+| Opera | 800 ֏ | ×1.25 | ×1.04 | the Cascade |
+| Mashtots Avenue | 1400 ֏ | ×1.4 | ×1.06 | Matenadaran |
+| Cascade at dusk | 2200 ֏ | ×1.6 | ×1.12 | the Cascade |
 
-Порядок мест и стороны света настоящие: Арарат виден, только когда бежишь на юг. На двух последних картах узоры препятствий сразу сложнее. У каждой карты свой рекорд, своя черта на дороге и своя таблица лучших забегов.
+- The order of the places and the compass directions are real: Ararat is visible only when you run south.
+- The last two maps start with harder patterns.
+- Every map has its own record, its own line on the road and its own leaderboard.
 
-## Персонажи
+## Characters
 
-| Кто | Цена | Талант |
+| Who | Price | Talent |
 | --- | --- | --- |
-| Циран, кот | сразу | магнит на 30 % дольше |
-| Пенка, кофемашина | 600 ֏ | кофе на 50 % дольше |
-| Усач, таракан | 1500 ֏ | первый удар за забег не считается |
+| Tsiran, a cat | free | the magnet lasts 30 % longer |
+| Penka, a coffee machine | 600 ֏ | coffee lasts 50 % longer |
+| Usach, a cockroach | 1500 ֏ | the first hit of a run does not count |
 
-## Прокачка персонажа
+Each character has ten levels of every quality. New gear appears at levels three and seven.
 
-Как у машин в гараже: у каждого персонажа свои уровни, по десять на каждое качество.
-
-| Качество | Без прокачки | Десятый уровень | Что появляется на персонаже |
+| Quality | Level 0 | Level 10 | On the character |
 | --- | --- | --- | --- |
-| Прыжок | 2,1 м | 3,3 м, можно запрыгнуть на троллейбус | кеды, потом золотые с крыльями |
-| Манёвр | 0,16 с на смену полосы | 0,09 с | спойлер |
-| Защита | 6 с, чтобы прийти в себя | 2 с и два прощённых удара (уровни 5 и 10) | шлем, у кофемашины — бамперы |
-| Кошелёк | монета даёт 1 ֏ | 1,5 ֏ | сумка с драмами |
+| Jump | 2.1 m | 3.3 m, high enough for the roof of a trolleybus | sneakers, then golden ones with wings |
+| Agility | 0.16 s per lane | 0.09 s | spoiler |
+| Armour | 6 s to recover | 2 s and two forgiven hits (levels 5 and 10) | helmet, or bumpers on the coffee machine |
+| Purse | a coin gives 1 ֏ | 1.5 ֏ | a bag of drams |
 
-Обновки появляются на третьем и седьмом уровне. Первый уровень кота стоит 40 ֏, десятый 940 ֏, у Пенки дороже в 1,3 раза, у Усача в 1,6. Числа лежат в `src/vazord/garage.py`.
+## Reasons to come back
 
-## Зачем возвращаться
+- **Daily gift:** seven gifts in a circle; a missed day resets nothing.
+- **Three goals a day** and a prize for all of them, the same for every player.
+- **Word of the day:** Armenian letters lie on the road and are kept until midnight.
+- **Upgrades** of the characters and of the magnet, coffee and lavash.
+- **Second chance** after a crash, for drams or an ad.
+- **Record line** on the road where your longest run ended.
 
-- **Подарок дня.** Семь подарков по кругу. Пропущенный день ничего не сбрасывает.
-- **Три задания в день** и общий приз за все. У всех игроков они в один день одинаковые.
-- **Слово дня.** Армянские буквы лежат на дороге, собранные сохраняются до полуночи.
-- **Прокачка** персонажей и бонусов: магнита, кофе и лаваша, по пять уровней.
-- **Новые карты**, где драмы дороже.
-- **Второй шанс** после удара за драмы или рекламу.
-- **Черта рекорда** на дороге там, где закончился самый дальний забег.
+## Ads
 
-Все суммы, задания и слова лежат в `src/vazord/progress.py`. На сайте прогресс хранится в браузере игрока, на Яндекс Играх — ещё и в облаке.
+Rewarded only, after a tap, in three places: second chance, double drams at the finish, a gift in the menu (up to three a day).
 
-## Реклама
-
-Мест три: второй шанс, удвоение драмов на финише и подарок в меню (до трёх раз в день).
-
-| Сборка | Что показывает |
+| Build | What it shows |
 | --- | --- |
-| Яндекс Игры | видео за награду от площадки |
-| обычная | заглушка на пять секунд, чтобы проверять экраны |
-| с `--ads off` или `VAZORD_ADS=off` | кнопок рекламы нет |
+| Yandex Games | rewarded video of the platform |
+| ordinary | a five-second placeholder, for testing the screens |
+| `--ads off` or `VAZORD_ADS=off` | no ad buttons |
 
-Обычную сборку людям без `--ads off` не показывай: в ней заглушка. Новая сеть подключается в `static/js/ads.js`: нужны методы `ready(place)` и `show(place)`.
+Do not show the ordinary build to people: it has the placeholder.
 
-## Как добавить персонажа
+## Where things are
 
-Один файл в `src/vazord/characters/` — один персонаж. JavaScript трогать не нужно.
-
-1. Скопируй `cat.py` или `_snake.py` под новым именем, например `coffee_machine.py`.
-2. Собери тело из деталей `box`, `ball`, `tube` и разложи их по суставам `Bone`.
-3. Для каждого состояния (`idle`, `run`, `jump`, `slide`, `fall`) опиши движения `Move`.
-4. Задай `talent` и `price`: столько драмов нужно собрать, чтобы открыть персонажа.
-5. Опиши `gear`: что появляется на нём при прокачке. Готовые кеды, спойлер, шлем и сумка лежат в `_gear.py`.
-
-Перезапусти игру, и он появится в меню. `_snake.py` — готовый пример: переименуй в `snake.py`, и змея появится за 300 драмов.
-
-## Как добавить место или карту
-
-**Здание** рисуется в папке `studio` (там свой README): моделируется на Python в Blender, просчитывается свет, и в `src/vazord/static/city` появляются лёгкая сетка и картинка. Запускать мастерскую для самой игры не нужно, всё уже готово.
-
-**Место** — файл в `src/vazord/places/` с переменной `PLACE`: какие здания стоят слева и справа, что на тротуаре, какие машины у обочины. Новое место нужно вписать в список в `places/__init__.py`.
-
-**Карта** — запись в `src/vazord/maps.py`: из каких мест состоит, что видно впереди, время суток, цена и условия. К ней нужна картинка для меню `static/img/maps/<ключ>.jpg`, 640×320.
-
-Время суток описано в `src/vazord/light.py`: день, закат, ночь.
-
-## Где что лежит
-
-| Путь | Что внутри |
+| Path | What is inside |
 | --- | --- |
-| `src/vazord/characters/` | персонажи и их снаряжение |
-| `src/vazord/garage.py` | прокачка персонажей: качества и цены |
-| `src/vazord/maps.py` | карты: места, цена, скорость, драмы |
-| `src/vazord/places/` | места Еревана: что где стоит |
-| `src/vazord/light.py` | день, закат и ночь |
-| `src/vazord/static/city/` | готовые здания, деревья, машины, небо |
-| `studio/` | мастерская, где всё это рисуется; игре не нужна |
-| `src/vazord/obstacles.py` | препятствия, монеты, бонусы |
-| `src/vazord/patterns.py` | расстановка препятствий; непроходимые узоры отсекаются при запуске |
-| `src/vazord/rules.py` | баланс: скорость, прыжок, частота бонусов |
-| `src/vazord/progress.py` | подарки, задания, слова, цены, реклама |
-| `src/vazord/texts.py` | надписи на русском, армянском и английском |
-| `src/vazord/app.py`, `scores.py` | Flask и таблица рекордов в SQLite |
-| `src/vazord/static/js/` | то, что работает в браузере: графика, физика, звук, управление |
+| `src/vazord/characters/`, `garage.py` | characters, gear, upgrades and prices |
+| `src/vazord/places/`, `maps.py`, `light.py` | parts of Yerevan, maps, day, dusk and night |
+| `src/vazord/obstacles.py`, `patterns.py`, `rules.py` | obstacles, their patterns, the balance |
+| `src/vazord/progress.py` | gifts, goals, words, prices, ads |
+| `src/vazord/texts.py` | interface texts in three languages |
+| `src/vazord/app.py`, `scores.py` | Flask and the leaderboard in SQLite |
+| `src/vazord/static/js/` | graphics, physics, sound and controls in the browser |
+| `src/vazord/static/city/` | finished buildings, trees, cars and skies |
+| `studio/` | the workshop that draws them; the game does not need it |
 
-`platform.js` знает, где запущена игра, `store.js` хранит прогресс и сводит его с облаком.
+- Progress is kept in the player's browser, and on Yandex Games also in the cloud.
+- The leaderboard is in `data/vazord.db`; `VAZORD_DB` sets another path.
+- A new character is one Python file; the steps are in [`.claude/skills/add-content`](.claude/skills/add-content/SKILL.md).
 
-Рекорды лежат в `data/vazord.db`. Другой путь можно задать переменной `VAZORD_DB`.
+## Documents
 
-## Чужое внутри
+- [TASKS.md](TASKS.md): the board and the road to 1.0
+- [CHANGELOG.md](CHANGELOG.md): what changed
+- [DECISIONS.md](DECISIONS.md): choices and reasons
+- [CLAUDE.md](CLAUDE.md): rules of the project
+- [studio/README.md](studio/README.md): how the city is drawn
 
-three.js (MIT) и шрифты Unbounded, Rubik, Noto Sans Armenian (OFL) лежат в `static/` вместе с лицензиями, поэтому игра работает без интернета. Модели собраны из деталей в коде, звук синтезируется в браузере.
+## Third-party parts
+
+- three.js (MIT) and the fonts Unbounded, Rubik and Noto Sans Armenian (OFL) are in `static/` with their licences, so the game works
+  without internet.
+- Characters are built from parts in code, and the sound is synthesised in the browser.

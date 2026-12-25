@@ -1,0 +1,205 @@
+# TASKS
+
+The board of **Vazord**, kept like Jira or Trello and updated in every session ([CLAUDE.md](CLAUDE.md), rule 5).
+
+- The order of **To Do** is the priority order. A finished card is deleted; its history is in [CHANGELOG.md](CHANGELOG.md).
+- Card: `### VZ-<id> · <title>`, then `type · priority · size · epic · depends on`, then what "done" means.
+- Types: `feature` `ux` `test` `perf` `security` `docs` `ops` `research` `chore`. Priority: `P1` needed for 1.0, `P2` good
+  to have in 1.0, `P3` later. Size: `XS` up to 30 minutes, `S` up to 2 hours. Bigger cards are split.
+- `owner`: the last step needs the owner in person (their account, a payment, a contract). Everything else is prepared.
+- Bugs are not filed: they are fixed in the session that finds them (rule 6).
+
+**Next free ID:** VZ-39
+
+## Milestone 1.0: Vazord is out
+
+Definition of done:
+
+- the game is published on Yandex Games with rewarded ads and cloud saves;
+- vazord.com serves the same game from Cloudflare, without the ad placeholder;
+- the texts and the store card are in Armenian, Russian and English;
+- physics, progress and saves are covered by tests, and every map passes a browser test;
+- a mid-range phone holds a smooth run on every map.
+
+Epics: `QA` · `SEC` · `YANDEX` · `SITE` · `PERF` · `LAUNCH` · `GROWTH`
+
+---
+
+## In Progress
+
+_Nothing in progress._
+
+---
+
+## To Do
+
+### VZ-1 · Test how saves from two devices are merged
+`test` · `P1` · `XS` · QA · depends on: —
+- [ ] `node --test tests/js` runs from pytest, so CI and the Stop hook run it too
+- [ ] `merge()` in `store.js`: the newer device wins for coins and daily goals; records, upgrades, characters and maps never
+      shrink; a device that has never seen the cloud keeps the larger purse
+
+### VZ-2 · Test the daily goals, gift and word
+`test` · `P1` · `S` · QA · depends on: VZ-1
+- [ ] three goals a day, never two of one kind; a new day resets them
+- [ ] one gift a day; a clock turned back gives nothing; a missed day keeps the step
+- [ ] letters are taken in order and the word pays once
+
+### VZ-3 · Test purchases and upgrades
+`test` · `P1` · `XS` · QA · depends on: VZ-1
+- [ ] nothing is bought twice or without enough drams; prices follow the level; `perks()` matches `garage.py`
+
+### VZ-4 · Test the running physics
+`test` · `P1` · `S` · QA · depends on: VZ-1
+- [ ] time in the air is the same at every jump level; the base jump clears every `low` obstacle; a slide passes every `high` one
+- [ ] a side hit is forgiven once per recovery time; lavash and a spare life each take one hit
+
+### VZ-5 · Prove that every pattern can be run at top speed
+`test` · `P1` · `S` · QA · depends on: VZ-4
+- [ ] a bot without upgrades passes every route of every pattern at `speedMax` on the fastest map
+- [ ] a pattern that is too tight is fixed in the same session
+
+### VZ-6 · Browser test of all six maps
+`test` · `P1` · `S` · QA · depends on: —
+- [ ] headless Edge or Chrome opens `#debug`, loads each map and runs 30 seconds with `advance()`; no console errors
+- [ ] local only, called from `release`: it is too long for Actions (rule 11)
+
+### VZ-7 · Security headers for the Flask site
+`security` · `P1` · `S` · SEC · depends on: VZ-6
+- [ ] `Content-Security-Policy` without inline scripts, `X-Content-Type-Options`, `Referrer-Policy`, no framing
+- [ ] the inline `style` of the icon sheet moves to `style.css`; the browser test still passes
+
+### VZ-8 · Limit how often a score can be sent
+`security` · `P1` · `S` · SEC · depends on: —
+- [ ] too many posts from one address get 429; honest play never reaches the limit
+- [ ] the table keeps a bounded number of runs per map, so the database cannot be flooded
+
+### VZ-9 · Check the archive against today's Yandex Games requirements
+`research` · `P1` · `XS` · YANDEX · depends on: —
+- [ ] the current requirements page is read point by point; gaps are fixed or become cards; `platforms.md` has the result
+
+### VZ-10 · Texts of the Yandex Games card
+`docs` · `P1` · `S` · YANDEX · depends on: VZ-9
+- [ ] name, short and full description, "How to play", categories and age rating in the languages the console offers
+- [ ] the name is the same as in the game; no other brand is mentioned
+
+### VZ-11 · Icon for the store card
+`ux` · `P1` · `S` · YANDEX · depends on: VZ-9
+- [ ] original art (a screenshot is not accepted) in the sizes from VZ-9; readable at the smallest size
+
+### VZ-12 · Cover for the store card
+`ux` · `P1` · `S` · YANDEX · depends on: VZ-11
+- [ ] original art in the sizes from VZ-9, in the same style as the icon
+
+### VZ-13 · Screenshots made by a script
+`chore` · `P1` · `S` · YANDEX · depends on: VZ-6
+- [ ] one command makes desktop and phone screenshots of every map in hy, ru and en
+
+### VZ-14 · Yandex Games developer account
+`ops` · `P1` · `XS` · YANDEX · `owner` (sign-in and agreement) · depends on: —
+- [ ] the account exists at https://games.yandex.ru/console
+
+### VZ-15 · Draft on Yandex Games
+`ops` · `P1` · `XS` · YANDEX · depends on: VZ-10, VZ-11, VZ-12, VZ-13, VZ-14
+- [ ] the archive from `release` is uploaded, the card is filled in, cloud saves are switched on
+
+### VZ-16 · Test the draft with the debug panel
+`test` · `P1` · `S` · YANDEX · depends on: VZ-15
+- [ ] language (ru, hy, en), pause and silence on request, all three ad places, progress after a reload
+
+### VZ-17 · Play the draft on a real phone
+`test` · `P1` · `XS` · YANDEX · `owner` (their phone) · depends on: VZ-16
+- [ ] an emulated mid-range phone is clean first; then smoothness, sound and swipes are confirmed on the phone
+
+### VZ-18 · Turn on monetisation
+`ops` · `P1` · `XS` · YANDEX · `owner` (payout details for Armenia) · depends on: VZ-15
+- [ ] rewarded video is on and the payout details are accepted
+
+### VZ-19 · Send to moderation and publish
+`ops` · `P1` · `XS` · YANDEX · depends on: VZ-16, VZ-17, VZ-18
+- [ ] the game is public; remarks of the moderators are fixed
+
+### VZ-20 · Worker with static assets for the site
+`ops` · `P1` · `S` · SITE · depends on: VZ-7
+- [ ] `deploy/` holds the Wrangler config and a locked Wrangler; one command builds `dist/site` with `--ads off` and deploys it
+- [ ] the game runs on the `workers.dev` address
+
+### VZ-21 · Headers and cache for the site
+`security` · `P1` · `XS` · SITE · depends on: VZ-20
+- [ ] the same security headers as the Flask site; the cache never serves old code after a deploy
+
+### VZ-22 · Privacy page
+`docs` · `P1` · `S` · SITE · depends on: VZ-20
+- [ ] hy, ru and en; says what is kept in the browser, what the leaderboard stores and what ad networks do
+
+### VZ-23 · Page title, description and link preview in three languages
+`feature` · `P2` · `S` · SITE · depends on: VZ-20
+- [ ] description, Open Graph and `hreflang` in hy, ru and en (today the description is only Russian)
+
+### VZ-24 · Buy vazord.com
+`ops` · `P1` · `XS` · SITE · `owner` (payment) · depends on: VZ-20
+- [ ] registered at Cloudflare; it was free on 2026-12-25
+
+### VZ-25 · Open the site
+`ops` · `P1` · `XS` · SITE · depends on: VZ-21, VZ-22, VZ-24
+- [ ] vazord.com opens the game on a computer and a phone, in three languages, without ad buttons
+
+### VZ-26 · Measure the first load
+`perf` · `P1` · `XS` · PERF · depends on: VZ-6
+- [ ] bytes and seconds to the menu for every map on a mid-range phone profile; a budget is written in `frontend.md`
+
+---
+
+## Backlog
+
+### VZ-27 · Bring the first load into the budget
+`perf` · `P2` · `S` · PERF · depends on: VZ-26
+- [ ] the free maps load within the budget from VZ-26
+
+### VZ-28 · Leaderboard on Cloudflare
+`feature` · `P2` · `S` · SITE · depends on: VZ-25
+- [ ] a Worker with D1 answers `/api/scores` with the same checks as `scores.py`, including the limit from VZ-8
+
+### VZ-29 · Leaderboard in the exported build
+`feature` · `P2` · `XS` · SITE · depends on: VZ-28
+- [ ] `--export` can switch the table on; without it the build works as before
+
+### VZ-30 · Do players come back?
+`research` · `P1` · `S` · LAUNCH · depends on: VZ-19
+- [ ] two to three weeks of next-day returns are written down; if they are low, cards improve the game, not the ads
+
+### VZ-31 · Release 1.0
+`chore` · `P1` · `XS` · LAUNCH · depends on: VZ-19, VZ-25
+- [ ] the definition of done above holds; version 1.0.0, changelog, tag
+
+---
+
+## After 1.0
+
+### VZ-32 · Apply for Google H5 Games Ads
+`ops` · `P3` · `XS` · GROWTH · `owner` (account and contract) · depends on: VZ-25
+- [ ] sent once the site has regular players
+
+### VZ-33 · Google H5 Games Ads in the game
+`feature` · `P3` · `S` · GROWTH · depends on: VZ-32
+- [ ] a provider in `ads.js` with `ready()` and `show()`; rewarded only
+
+### VZ-34 · Trial launch on CrazyGames
+`research` · `P3` · `S` · GROWTH · depends on: VZ-19
+- [ ] requirements and SDK are read; a build passes their check. Earning starts only after a good trial
+
+### VZ-35 · Play offline and install as an app
+`feature` · `P3` · `S` · GROWTH · depends on: VZ-25
+- [ ] web manifest and service worker; the free maps start without internet; an update never mixes old and new files
+
+### VZ-36 · Package for the Microsoft Store
+`ops` · `P3` · `S` · GROWTH · depends on: VZ-35
+- [ ] an MSIX built from the installed app passes the Store's checks (rule 18)
+
+### VZ-37 · Microsoft Store listing
+`docs` · `P3` · `S` · GROWTH · depends on: VZ-36
+- [ ] texts and screenshots in hy, ru and en
+
+### VZ-38 · Fourth character: the snake
+`feature` · `P3` · `S` · GROWTH · depends on: VZ-6
+- [ ] `_snake.py` becomes `snake.py` with gear for all four qualities; seen running in the browser

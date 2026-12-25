@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "PowerShell(git push --force*)",
+      "PowerShell(git push -f*)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./.dev.vars)",
+      "Read(**/*.pem)",
+      "Read(**/*.key)",
+      "Read(**/*.pfx)",
+      "Read(**/*.p12)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "VIRTUAL_ENV= uv run --no-project --no-config --directory \"${CLAUDE_PROJECT_DIR}\" --quiet python -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/session_start.py\"",
+            "timeout": 60,
+            "statusMessage": "Checking Python, dependencies and tasks"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "VIRTUAL_ENV= uv run --no-project --no-config --directory \"${CLAUDE_PROJECT_DIR}\" --quiet python -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/guard.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "VIRTUAL_ENV= uv run --no-project --no-config --directory \"${CLAUDE_PROJECT_DIR}\" --quiet python -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/post_edit.py\"",
+            "timeout": 60
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "VIRTUAL_ENV= uv run --no-project --no-config --directory \"${CLAUDE_PROJECT_DIR}\" --quiet python -I \"${CLAUDE_PROJECT_DIR}/.claude/hooks/stop_check.py\"",
+            "timeout": 180,
+            "statusMessage": "Checking tests and unshipped work"
+          }
+        ]
+      }
+    ]
+  }
+}

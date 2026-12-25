@@ -1,0 +1,15 @@
+---
+paths:
+  - "tests/**"
+---
+
+# Tests
+
+- `test_content.py` content and balance · `test_web.py` server, score checks, builds · `test_hooks.py` the hooks ·
+  `test_repo_rules.py` CLAUDE.md, rules, agents, board, versions · `test_js.py` syntax of the browser code.
+- New behaviour gets a test; a fixed bug gets a test that fails without the fix.
+- Tests use `tmp_path` and never touch `data/`, the network or the real private patterns.
+- Prefer checks that hold for every item (all maps, all characters) over checks of one number.
+- The whole run takes a few seconds. Keep it so: the Stop hook runs it at the end of a turn.
+- A test that needs a browser is local only and is not part of `uv run pytest`.
+- Texts that look like secrets are put together from pieces, so that the guard hook does not stop the commit.

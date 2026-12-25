@@ -1,32 +1,38 @@
-# Мастерская
+# Studio
 
-Здесь рисуется Ереван: дома, Опера, Каскад, деревья, машины, небо с Араратом.
-Готовые картинки уже лежат в `src/vazord/static/city`, поэтому **игре эта папка не нужна**. Она понадобится, если захочешь поменять здание или добавить новое.
+Yerevan is drawn here: houses, the Opera, the Cascade, trees, cars, the sky with Ararat.
 
-Как это устроено: здание моделируется на Python в Blender, на нём честно просчитывается солнце, небо и отражённый свет, и всё вместе сохраняется в одну картинку. Игре остаётся показать лёгкую сетку с готовой картинкой, поэтому улица выглядит как настоящая и не тормозит.
+- The finished pictures are already in `src/vazord/static/city`, so **the game does not need this folder**. It is for changing a building or
+  adding a new one.
+- A building is modelled in Python in Blender; the sun, the sky and reflected light are really calculated and saved into one picture.
+- The game only shows a light mesh with that picture, so the street looks real and runs smoothly.
 
-Нужны uv и около 2 ГБ места: uv сам поставит Python 3.13 и Blender. Для неба ещё нужен компилятор C.
+## Start
+
+Needed: uv and about 2 GB of space; uv installs Python 3.13 and Blender. The sky also needs a C compiler.
 
 ```bash
 cd studio
-uv run city.py tuff_a          # просчитать дом: 3–8 минут на обычном компьютере
-uv run finish.py day tuff_a    # собрать дневную картинку
-uv run finish.py night tuff_a  # и ночную: окна, витрины и фонари зажгутся сами
+uv run city.py tuff_a          # calculate a house: 3 to 8 minutes on an ordinary computer
+uv run finish.py day tuff_a    # make the day picture
+uv run finish.py night tuff_a  # and the night one: windows, shops and lamps light up by themselves
 ```
 
-| Файл | Что в нём |
+## Files
+
+| File | What is in it |
 | --- | --- |
-| `city.py` | список всего, что просчитывается: имя, сторона улицы, размер картинки |
-| `house.py` | детали фасадов: арки, окна, балконы, карнизы, витрины, дом из туфа |
-| `landmarks.py` | Опера, Каскад, Дом правительства, Галерея, мечеть, рынок, Матенадаран, Северный проспект |
-| `things.py`, `cars.py` | препятствия, фонари, кафе, машины |
-| `trees.py` | деревья: `uv run trees.py` |
-| `palette.py`, `stage.py` | материалы (туф, базальт, черепица, изразцы) и солнце |
-| `bake.py`, `finish.py` | просчёт света и сборка картинок |
-| `views.py` | что видно в конце улицы |
-| `sky.c`, `sky.py` | небо и Арарат: `gcc -O3 -ffast-math -fopenmp sky.c -o /tmp/skybin -lm`, потом `uv run sky.py day` |
-| `ground.py` | асфальт, базальт, гранит |
+| `city.py` | the list of everything that is calculated: name, side of the street, picture size |
+| `house.py` | parts of facades: arches, windows, balconies, cornices, shop windows, the tuff house |
+| `landmarks.py` | the Opera, Cascade, Government House, Gallery, mosque, market, Matenadaran, Northern Avenue |
+| `things.py`, `cars.py` | obstacles, lamps, cafés, cars |
+| `trees.py` | trees: `uv run trees.py` |
+| `palette.py`, `stage.py` | materials (tuff, basalt, roof tiles, glazed tiles) and the sun |
+| `bake.py`, `finish.py` | calculating the light and putting the pictures together |
+| `views.py` | what is seen at the end of the street |
+| `sky.c`, `sky.py` | sky and Ararat: `gcc -O3 -ffast-math -fopenmp sky.c -o /tmp/skybin -lm`, then `uv run sky.py day` |
+| `ground.py` | asphalt, basalt, granite |
+| `all.py` | all pictures for all maps from layers that are already calculated |
 
-Солнце всегда светит с одной стороны, поэтому дом для левой стороны улицы нельзя поставить справа: просчитай ему пару.
-
-Шрифт `armenian.ttf` — Noto Sans Armenian, лицензия OFL.
+- The sun always shines from one side, so a house for the left side of the street cannot stand on the right: calculate a pair for it.
+- The font `armenian.ttf` is Noto Sans Armenian, OFL licence.

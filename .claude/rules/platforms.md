@@ -1,0 +1,32 @@
+---
+paths:
+  - "src/vazord/static/js/platform.js"
+  - "src/vazord/static/js/ads.js"
+  - "src/vazord/static/js/store.js"
+  - "src/vazord/export.py"
+---
+
+# Platforms, ads and saves
+
+## Platforms
+- The rest of the game does not know where it runs: it calls the methods of `platform.js` (`ready`, `play`, `rest`, `onHold`, cloud).
+- If the Yandex SDK does not answer in 8 seconds, the game goes on as a plain site.
+- Yandex Games: `index.html` in the root of the archive, ASCII file names without spaces, under 100 MB unpacked, `/sdk.js` loaded
+  before the game, sound and game stop on `game_api_pause`. `export_yandex()` and `test_web.py` check the build.
+- `LoadingAPI.ready()` is called once, when the menu can be used. `GameplayAPI.start/stop` surround real running only.
+
+## Ads
+- Only for a reward and only after the player's tap. None between runs. The reward is named first and is never random.
+- Three places: `revive`, `double`, `gift` (at most three a day). A reward is given only when the platform says it is earned.
+- `demo` is a placeholder for tests: a build that people see uses `yandex` or `off`.
+- A new network is a provider in `ads.js` with `ready(place)` and `show(place)`.
+
+## Saves
+- The browser always keeps the progress (`vazord.*` keys); a platform with a cloud keeps a copy.
+- Write to the cloud only after it has been read: otherwise an old device erases newer progress.
+- `merge()` never takes away what was earned. A new saved key goes into `KEYS`, and into the right group of `merge()`.
+- Language, sound and name are settings of the device and do not go to the cloud.
+
+## Names
+- The game is Vazord, «Վազորդ», «Вазорд», the same everywhere. Never mention Subway Surfers or any other brand in names,
+  descriptions or keywords.
