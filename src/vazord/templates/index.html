@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Vazord</title>
+{% if content.platform == "web" %}
+<meta name="claude:search" content="An endless runner game in the browser, set in Yerevan. The player steers a cat, a coffee machine or a cockroach down three lanes, jumping, sliding and dodging minibuses and trolleybuses while collecting dram coins. Six maps of real Yerevan places: Republic Square, Northern Avenue, the Opera, Mashtots Avenue and the Cascade. Every runner can be upgraded, plus daily gifts, goals and a word of the day. Realistic 3D streets of pink tuff, plane trees and shop signs, with Mount Ararat on the horizon. Plays with keyboard or swipes, in Russian, Armenian and English.">
+{% endif %}
+<meta name="description" content="Раннер по Еревану: от Каскада к Площади Республики, прямо на Арарат">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f8fe0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="static/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="static/css/style.css">
+{% if content.platform == "yandex" %}
+<!-- Yandex Games SDK: файл отдаёт сама площадка -->
+<script src="/sdk.js"></script>
+{% endif %}
+</head>
+<body data-screen="menu">
+<canvas id="view" aria-label="Vazord"></canvas>
+
+<div id="hud">
+  <div class="score"><output id="score">0</output><span id="twice" hidden>×2</span></div>
+  <div class="purse"><svg class="dram" aria-hidden="true"><use href="#i-dram"/></svg><output id="coins">0</output></div>
+  <button id="stop" class="round" data-label="pause"><svg aria-hidden="true"><use href="#i-pause"/></svg></button>
+  <div id="bonuses"></div>
+</div>
+<p id="toast" role="status"></p>
+
+<main id="menu" class="screen">
+  <header>
+    <div class="switch" id="languages" role="group" aria-label="Language"></div>
+    <button id="sound" class="round" data-label="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4.5v15L7 15H3z" fill="currentColor"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.600" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="cross" d="m16 9.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
+    <p class="purse" id="purse"><svg class="dram" aria-hidden="true"><use href="#i-dram"/></svg><output id="wallet">0</output></p>
+  </header>
+  <h1 lang="hy">Վազորդ</h1>
+  <p class="latin" aria-hidden="true">Vazord</p>
+  <section class="sheet">
+    <div class="hero">
+      <button class="round" id="before" aria-label="←"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+      <h2 id="who"></h2>
+      <button class="round" id="after" aria-label="→"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+      <div>
+        <p id="about"></p>
+        <p id="talent"></p>
+      </div>
+    </div>
+    <button id="map-pick" data-panel="maps">
+      <img id="map-image" alt="">
+      <span><small data-t="map"></small><b id="map-name"></b></span>
+      <small id="map-best"></small>
+      <svg aria-hidden="true"><use href="#i-right"/></svg>
+    </button>
+    <button id="play" class="go"></button>
+    <nav class="tiles">
+      <button id="to-garage"><svg aria-hidden="true"><use href="#i-up"/></svg><span data-t="upgrades"></span></button>
+      <button data-panel="goals"><svg aria-hidden="true"><use href="#i-goal"/></svg><span><span data-t="goals"></span> <small id="goals-count"></small></span></button>
+      <button data-panel="gift"><svg aria-hidden="true"><use href="#i-gift"/></svg><span data-t="gift"></span></button>
+    </nav>
+    <div id="hints">
+      <p class="hint touch" data-t="hint_touch"></p>
+      <p class="hint keys" data-t="hint_keys"></p>
+    </div>
+  </section>
+</main>
+
+<p id="loading" role="status" data-t="loading" hidden></p>
+
+<section id="garage" class="screen">
+  <header>
+    <button id="garage-back" class="round" data-label="menu"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+    <p class="purse"><svg class="dram" aria-hidden="true"><use href="#i-dram"/></svg><output id="garage-wallet">0</output></p>
+  </header>
+  <section class="sheet">
+    <div class="hero">
+      <button class="round" id="garage-before" aria-label="←"><svg aria-hidden="true"><use href="#i-left"/></svg></button>
+      <h2 id="garage-who"></h2>
+      <button class="round" id="garage-after" aria-label="→"><svg aria-hidden="true"><use href="#i-right"/></svg></button>
+    </div>
+    <div class="tabs" role="group" data-label="upgrades">
+      <button data-tab="hero" data-t="tab_hero"></button>
+      <button data-tab="bonuses" data-t="tab_bonuses"></button>
+    </div>
+    <div id="shop"></div>
+  </section>
+</section>
+
+<section id="panel" class="veil" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title">
+  <div class="card">
+    <header><h2 id="panel-title"></h2><button id="panel-close" class="round" data-label="close"><svg aria-hidden="true"><use href="#i-close"/></svg></button></header>
+    <div id="panel-body"></div>
+  </div>
+</section>
+
+<section id="pause" class="screen veil">
+  <div class="card">
+    <h2 data-t="pause"></h2>
+    <button id="resume" class="go" data-t="resume"></button>
+    <button class="plain to-menu" data-t="menu"></button>
+  </div>
+</section>
+
+<section id="chance" class="screen veil">
+  <div class="card">
+    <h2 data-t="chance"></h2>
+    <p id="chance-score"></p>
+    <button id="chance-ad" class="go" data-t="chance_ad"></button>
+    <button id="chance-pay" class="go gold"></button>
+    <button id="chance-end" class="plain"><span data-t="chance_end"></span><i></i></button>
+  </div>
+</section>
+
+<section id="over" class="screen veil">
+  <div class="card">
+    <p id="verdict"></p>
+    <strong id="final">0</strong>
+    <dl class="facts">
+      <div><dt data-t="distance"></dt><dd id="metres"></dd></div>
+      <div><dt data-t="coins"></dt><dd id="earned"></dd></div>
+      <div><dt data-t="best"></dt><dd id="record"></dd></div>
+    </dl>
+    <div id="rewards" hidden><h3 data-t="earned"></h3><ul></ul></div>
+    <button id="next" hidden><span></span><span class="bar"><i></i></span></button>
+    <button id="double" class="go gold" hidden></button>
+    <button id="again" class="go" data-t="again"></button>
+    <button class="plain to-menu" data-t="menu"></button>
+    <form id="submit" hidden>
+      <label for="name" data-t="your_name"></label>
+      <div><input id="name" name="name" maxlength="{{ name_limit }}" autocomplete="nickname" required><button data-t="save"></button></div>
+      <p id="sent" role="status"></p>
+    </form>
+    <div id="leaders" hidden>
+      <h3 data-t="leaders"></h3>
+      <ol id="top"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="ad" class="veil" hidden role="dialog" aria-modal="true" aria-labelledby="ad-text">
+  <p id="ad-text" data-t="ad_demo"></p>
+  <strong id="ad-left"></strong>
+  <button id="ad-skip" class="plain" data-t="ad_skip"></button>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 4h4v16H7zM14 4h4v16h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path d="M3 8h18v4H3zM4.500 13.500H11V21H4.500zM13 13.500h6.500V21H13z" fill="currentColor"/><path d="M12 8C9 2.500 4.500 4 6.500 7.500M12 8c3-5.500 7.500-4 5.500-.5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-goal" viewBox="0 0 24 24"><path d="M6 21V3.500" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/><path d="M7.500 4H20l-3.500 4.500L20 13H7.500z" fill="currentColor"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 2.500 21 12h-5.500v3.500h-7V12H3zM8.500 18h7v3h-7z" fill="currentColor"/></symbol>
+  <symbol id="i-jump" viewBox="0 0 24 24"><path d="M5 21h14M12 16V4M6.500 9 12 3.500 17.500 9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-agility" viewBox="0 0 24 24"><path d="M3 8h17M15.500 3.500 20 8l-4.500 4.500M21 16.500H4M8.500 12 4 16.500 8.500 21" fill="none" stroke="currentColor" stroke-width="2.800" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-armor" viewBox="0 0 24 24"><path d="M12 2 21 5v6.500c0 5-3.500 8.500-9 10.500-5.500-2-9-5.500-9-10.500V5z" fill="currentColor"/><path d="m8 11.500 3 3 5-5.500" fill="none" stroke="#fff6e8" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-luck" viewBox="0 0 24 24"><path d="M3 7.500C3 6 4 5 5.500 5H18v3h3v12H5.500C4 20 3 19 3 17.500z" fill="currentColor"/><circle cx="16.500" cy="14" r="2" fill="#ffc933"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="M6 4v8a6 6 0 0 0 12 0V4" fill="none" stroke="currentColor" stroke-width="4.500"/><path d="M3.700 4h4.600v3.500H3.700zM15.700 4h4.600v3.500h-4.600z" fill="#3a1a22"/></symbol>
+  <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M5 9h11v7a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" fill="currentColor"/><path d="M16 11h1.500a2.500 2.500 0 0 1 0 5.500H16M8.500 6V3.500M12.500 6V3.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></symbol>
+  <symbol id="i-lavash" viewBox="0 0 24 24"><path d="M2.500 15.500C6 8 15 4 21.500 6c-1 7.500-9.500 13-16.500 12.500z" fill="currentColor"/><path d="M8.500 14.500 12 12M12.500 15l3.500-3M14 9.500 17.500 8" stroke="#fff6e8" stroke-width="1.800" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4.500 12.500 5 5L19.500 7" fill="none" stroke="currentColor" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dram" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#ffc933"/><circle cx="12" cy="12" r="8.6" fill="#ffe08a"/><path d="M8.7 10.2c0-2 1.3-3.4 3.1-3.4s3 1.4 3 3.4v7M9 11.6h8M9 14.6h8" fill="none" stroke="#a5670a" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<script type="application/json" id="content">{{ content|tojson }}</script>
+<script type="module" src="static/js/main.js"></script>
+</body>
+</html>
