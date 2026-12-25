@@ -15,6 +15,9 @@ TEXTS = {
     "metres": {"ru": "м", "hy": "մ", "en": "m"},
     "coins": {"ru": "Драмы", "hy": "Դրամներ", "en": "Drams"},
     "sound": {"ru": "Звук", "hy": "Ձայն", "en": "Sound"},
+    "language": {"ru": "Язык", "hy": "Լեզու", "en": "Language"},
+    "previous": {"ru": "Предыдущий персонаж", "hy": "Նախորդ հերոսը", "en": "Previous runner"},
+    "next": {"ru": "Следующий персонаж", "hy": "Հաջորդ հերոսը", "en": "Next runner"},
     "unlock": {"ru": "Открыть за", "hy": "Բացել՝", "en": "Unlock for"},
     "need_more": {"ru": "Не хватает", "hy": "Պակասում է", "en": "You need"},
     "hint_touch": {
