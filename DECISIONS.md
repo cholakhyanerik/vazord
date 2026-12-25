@@ -2,6 +2,11 @@
 
 Choices made without asking ([CLAUDE.md](CLAUDE.md), rule 12). Newest first: what, why, what else was possible.
 
+## D-012 · 2026-12-25 · The store card before the remaining tests
+The queue for moderation can take weeks for a new developer, and a draft can be tested with the real SDK at once. So the draft, its
+texts, pictures and video come before VZ-3 to VZ-5; those tests are still done before the game is sent (VZ-19). Other option: all
+tests first. The queue would then start later for no gain.
+
 ## D-011 · 2026-12-25 · An open tab reads the cloud before it writes
 What was read less than 30 seconds ago is trusted, so a write goes out at once; otherwise the cloud is read and merged first. This
 stays inside the limits of Yandex Games: 20 `getPlayer`, 100 `getData` and 100 `setData` in five minutes. If the read fails, nothing

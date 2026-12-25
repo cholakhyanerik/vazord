@@ -9,7 +9,7 @@ The board of **Vazord**, kept like Jira or Trello and updated in every session (
 - `owner`: the last step needs the owner in person (their account, a payment, a contract). Everything else is prepared.
 - Bugs are not filed: they are fixed in the session that finds them (rule 6).
 
-**Next free ID:** VZ-46
+**Next free ID:** VZ-48
 
 ## Milestone 1.0: Vazord is out
 
@@ -33,6 +33,52 @@ _Nothing in progress._
 
 ## To Do
 
+### VZ-15 · Draft with the archive on Yandex Games
+`ops` · `P1` · `XS` · YANDEX · `owner` (sign-in) · depends on: —
+- [ ] the draft has a name and the archive from `release`, the automatic check of the build says "Готово", the game opens from the draft
+
+### VZ-16 · Test the draft with the debug panel
+`test` · `P1` · `S` · YANDEX · depends on: VZ-15
+- [ ] language (ru, hy, en), pause and silence on request, all three ad places, progress after a reload
+- [ ] an open tab sees what was earned in another browser: the documentation does not say whether `getData()` keeps a copy
+
+### VZ-9 · Check the archive against today's Yandex Games requirements
+`research` · `P1` · `XS` · YANDEX · depends on: —
+- [ ] the current requirements page is read point by point; gaps are fixed or become cards; `platforms.md` has the result
+
+### VZ-10 · Texts of the Yandex Games card
+`docs` · `P1` · `S` · YANDEX · depends on: —
+- [ ] for every language: name (up to 50 characters, unique in the catalogue), description and "How to play" (100 to 1000 each), short
+      description (up to 70), text for search engines (50 to 160)
+- [ ] platforms, orientation, age rating, up to two categories, languages, up to 20 tags
+- [ ] the name is the same as in the game; no other brand is mentioned
+
+### VZ-11 · Icon for the store card
+`ux` · `P1` · `S` · YANDEX · depends on: —
+- [ ] original art (a screenshot is not accepted) 512×512 PNG; readable at the smallest size
+
+### VZ-12 · Cover for the store card
+`ux` · `P1` · `S` · YANDEX · depends on: VZ-11
+- [ ] original art 800×470 PNG, in the same style as the icon
+
+### VZ-6 · Browser test of all six maps
+`test` · `P1` · `S` · QA · depends on: —
+- [ ] headless Edge or Chrome opens `#debug`, loads each map and runs 30 seconds with `advance()`; no console errors
+- [ ] local only, called from `release`: it is too long for Actions (rule 11)
+
+### VZ-13 · Screenshots made by a script
+`chore` · `P1` · `S` · YANDEX · depends on: VZ-6
+- [ ] one command makes desktop (16:9) and phone (9:16) screenshots of every map in hy, ru and en; 1280 to 2560 px on the long side, at
+      least two of each kind for the card
+
+### VZ-46 · Video of the game for the store card
+`ux` · `P1` · `S` · YANDEX · depends on: VZ-13
+- [ ] required by the console: MP4, 16:9, at least 400 px high, up to 28 seconds and 100 MB; made by a script from a real run
+
+### VZ-47 · Fill in the store card
+`ops` · `P1` · `XS` · YANDEX · `owner` (sign-in) · depends on: VZ-9, VZ-10, VZ-11, VZ-12, VZ-13, VZ-15, VZ-46
+- [ ] every required field is filled in; the question about AI is answered truthfully; "publish by myself after moderation" is ticked
+
 ### VZ-3 · Test purchases and upgrades
 `test` · `P1` · `XS` · QA · depends on: —
 - [ ] nothing is bought twice or without enough drams; prices follow the level; `perks()` matches `garage.py`
@@ -47,11 +93,6 @@ _Nothing in progress._
 - [ ] a bot without upgrades passes every route of every pattern at `speedMax` on the fastest map
 - [ ] a pattern that is too tight is fixed in the same session
 
-### VZ-6 · Browser test of all six maps
-`test` · `P1` · `S` · QA · depends on: —
-- [ ] headless Edge or Chrome opens `#debug`, loads each map and runs 30 seconds with `advance()`; no console errors
-- [ ] local only, called from `release`: it is too long for Actions (rule 11)
-
 ### VZ-7 · Security headers for the Flask site
 `security` · `P1` · `S` · SEC · depends on: VZ-6
 - [ ] `Content-Security-Policy` without inline scripts, `X-Content-Type-Options`, `Referrer-Policy`, no framing
@@ -62,40 +103,10 @@ _Nothing in progress._
 - [ ] too many posts from one address get 429; honest play never reaches the limit
 - [ ] the table keeps a bounded number of runs per map, so the database cannot be flooded
 
-### VZ-9 · Check the archive against today's Yandex Games requirements
-`research` · `P1` · `XS` · YANDEX · depends on: —
-- [ ] the current requirements page is read point by point; gaps are fixed or become cards; `platforms.md` has the result
-
-### VZ-10 · Texts of the Yandex Games card
-`docs` · `P1` · `S` · YANDEX · depends on: VZ-9
-- [ ] name, short and full description, "How to play", categories and age rating in the languages the console offers
-- [ ] the name is the same as in the game; no other brand is mentioned
-
-### VZ-11 · Icon for the store card
-`ux` · `P1` · `S` · YANDEX · depends on: VZ-9
-- [ ] original art (a screenshot is not accepted) in the sizes from VZ-9; readable at the smallest size
-
-### VZ-12 · Cover for the store card
-`ux` · `P1` · `S` · YANDEX · depends on: VZ-11
-- [ ] original art in the sizes from VZ-9, in the same style as the icon
-
-### VZ-13 · Screenshots made by a script
-`chore` · `P1` · `S` · YANDEX · depends on: VZ-6
-- [ ] one command makes desktop and phone screenshots of every map in hy, ru and en
-
 ### VZ-41 · Contract with Yandex Games
 `ops` · `P1` · `XS` · YANDEX · `owner` (contract and bank details) · depends on: —
 - [x] payout details are sent in the partner interface of the Yandex Advertising Network
 - [ ] the offer is accepted before the trial period of two months ends: after it ads stop until it is
-
-### VZ-15 · Draft on Yandex Games
-`ops` · `P1` · `XS` · YANDEX · depends on: VZ-10, VZ-11, VZ-12, VZ-13
-- [ ] the archive from `release` is uploaded, the card is filled in, cloud saves are switched on
-
-### VZ-16 · Test the draft with the debug panel
-`test` · `P1` · `S` · YANDEX · depends on: VZ-15
-- [ ] language (ru, hy, en), pause and silence on request, all three ad places, progress after a reload
-- [ ] an open tab sees what was earned in another browser: the documentation does not say whether `getData()` keeps a copy
 
 ### VZ-17 · Play the draft on a real phone
 `test` · `P1` · `XS` · YANDEX · `owner` (their phone) · depends on: VZ-16
@@ -107,8 +118,9 @@ _Nothing in progress._
 - [ ] it is checked on yandex.ru and on yandex.com: the documentation describes separate ads for each
 
 ### VZ-19 · Send to moderation and publish
-`ops` · `P1` · `XS` · YANDEX · depends on: VZ-16, VZ-17, VZ-18
+`ops` · `P1` · `XS` · YANDEX · depends on: VZ-3, VZ-4, VZ-5, VZ-16, VZ-17, VZ-18, VZ-47
 - [ ] the game is public; remarks of the moderators are fixed (the queue for a new developer can take several weeks)
+- [ ] sent only when nothing is left to fix: after a refusal the next try waits 24 hours, then 2, 4, 8 and 16 days
 - [ ] new games are accepted in a limited number a day (December 2026): if the button is closed, try again on another day
 
 ### VZ-20 · Worker with static assets for the site
