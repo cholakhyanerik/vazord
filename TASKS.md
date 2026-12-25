@@ -9,7 +9,7 @@ The board of **Vazord**, kept like Jira or Trello and updated in every session (
 - `owner`: the last step needs the owner in person (their account, a payment, a contract). Everything else is prepared.
 - Bugs are not filed: they are fixed in the session that finds them (rule 6).
 
-**Next free ID:** VZ-41
+**Next free ID:** VZ-43
 
 ## Milestone 1.0: Vazord is out
 
@@ -101,7 +101,13 @@ _Nothing in progress._
 
 ### VZ-14 · Yandex Games developer account
 `ops` · `P1` · `XS` · YANDEX · `owner` (sign-in and agreement) · depends on: —
-- [ ] the account exists at https://games.yandex.ru/console
+- [ ] the organization exists at https://games.yandex.ru/console; its name is seen by players and only support can change it
+- [ ] the licence for developers outside Russia allows the same game on our own site
+
+### VZ-41 · Contract with Yandex Games
+`ops` · `P1` · `XS` · YANDEX · `owner` (contract and bank details) · depends on: VZ-14
+- [ ] the form in Organization → Contract is sent; the check takes several working days, and moderation is closed without a contract
+- [ ] it is known whether an individual from Armenia signs in the console or goes through the Yandex Advertising Network
 
 ### VZ-15 · Draft on Yandex Games
 `ops` · `P1` · `XS` · YANDEX · depends on: VZ-10, VZ-11, VZ-12, VZ-13, VZ-14
@@ -116,11 +122,11 @@ _Nothing in progress._
 - [ ] an emulated mid-range phone is clean first; then smoothness, sound and swipes are confirmed on the phone
 
 ### VZ-18 · Turn on monetisation
-`ops` · `P1` · `XS` · YANDEX · `owner` (payout details for Armenia) · depends on: VZ-15
-- [ ] rewarded video is on and the payout details are accepted
+`ops` · `P1` · `XS` · YANDEX · depends on: VZ-15, VZ-41
+- [ ] rewarded video is on in the draft
 
 ### VZ-19 · Send to moderation and publish
-`ops` · `P1` · `XS` · YANDEX · depends on: VZ-16, VZ-17, VZ-18
+`ops` · `P1` · `XS` · YANDEX · depends on: VZ-16, VZ-17, VZ-18, VZ-41
 - [ ] the game is public; remarks of the moderators are fixed
 
 ### VZ-20 · Worker with static assets for the site
@@ -135,6 +141,10 @@ _Nothing in progress._
 ### VZ-22 · Privacy page
 `docs` · `P1` · `S` · SITE · depends on: VZ-20
 - [ ] hy, ru and en; says what is kept in the browser, what the leaderboard stores and what ad networks do
+
+### VZ-42 · Show the game in the European Union
+`research` · `P2` · `XS` · YANDEX · `owner` (accepts the terms) · depends on: VZ-14, VZ-22
+- [ ] the terms are read: duties about privacy and which contacts become public; the choice is made in Organization → Distribution
 
 ### VZ-23 · Page title, description and link preview in three languages
 `feature` · `P2` · `S` · SITE · depends on: VZ-20
