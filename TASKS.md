@@ -99,18 +99,14 @@ _Nothing in progress._
 `chore` · `P1` · `S` · YANDEX · depends on: VZ-6
 - [ ] one command makes desktop and phone screenshots of every map in hy, ru and en
 
-### VZ-14 · Yandex Games developer account
-`ops` · `P1` · `XS` · YANDEX · `owner` (sign-in and agreement) · depends on: —
-- [ ] the organization exists at https://games.yandex.ru/console; its name is seen by players and only support can change it
-- [ ] the licence for developers outside Russia allows the same game on our own site
-
 ### VZ-41 · Contract with Yandex Games
-`ops` · `P1` · `XS` · YANDEX · `owner` (contract and bank details) · depends on: VZ-14
+`ops` · `P1` · `XS` · YANDEX · `owner` (contract and bank details) · depends on: —
 - [ ] the form in Organization → Contract is sent; the check takes several working days, and moderation is closed without a contract
+- [ ] the licence for developers outside Russia allows the same game on our own site
 - [ ] it is known whether an individual from Armenia signs in the console or goes through the Yandex Advertising Network
 
 ### VZ-15 · Draft on Yandex Games
-`ops` · `P1` · `XS` · YANDEX · depends on: VZ-10, VZ-11, VZ-12, VZ-13, VZ-14
+`ops` · `P1` · `XS` · YANDEX · depends on: VZ-10, VZ-11, VZ-12, VZ-13
 - [ ] the archive from `release` is uploaded, the card is filled in, cloud saves are switched on
 
 ### VZ-16 · Test the draft with the debug panel
@@ -143,7 +139,7 @@ _Nothing in progress._
 - [ ] hy, ru and en; says what is kept in the browser, what the leaderboard stores and what ad networks do
 
 ### VZ-42 · Show the game in the European Union
-`research` · `P2` · `XS` · YANDEX · `owner` (accepts the terms) · depends on: VZ-14, VZ-22
+`research` · `P2` · `XS` · YANDEX · `owner` (accepts the terms) · depends on: VZ-22
 - [ ] the terms are read: duties about privacy and which contacts become public; the choice is made in Organization → Distribution
 
 ### VZ-23 · Page title, description and link preview in three languages
