@@ -13,6 +13,7 @@ paths:
 - If the Yandex SDK does not answer in 8 seconds, the game goes on as a plain site.
 - Yandex Games: `index.html` in the root of the archive, ASCII file names without spaces, under 100 MB unpacked, `/sdk.js` loaded
   before the game, sound and game stop on `game_api_pause`. `export_yandex()` and `test_web.py` check the build.
+- The licence for Yandex Games is not exclusive (clause 1.1, confirmed by support): the same game may be on our site and elsewhere.
 - `LoadingAPI.ready()` is called once, when the menu can be used. `GameplayAPI.start/stop` surround real running only.
 
 ## Ads

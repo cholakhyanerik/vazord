@@ -96,10 +96,9 @@ _Nothing in progress._
 
 ### VZ-41 · Contract with Yandex Games
 `ops` · `P1` · `XS` · YANDEX · `owner` (contract and bank details) · depends on: —
-- [ ] support has answered which contract is for an individual from Armenia: the form in the console was closed on 2026-12-25
-      ("ЕЛС"), and the documentation names the Yandex Advertising Network as the other way to open moderation
-- [ ] the licence for developers outside Russia allows the same game on our own site
-- [ ] the contract is active; its check takes several working days
+- [ ] the form of the Yandex Advertising Network is sent with the same login as the console: the console's own contract is closed
+      without a date, and support confirmed this way for an individual from Armenia
+- [ ] the offer is accepted (a letter comes), so ads can be switched on
 
 ### VZ-15 · Draft on Yandex Games
 `ops` · `P1` · `XS` · YANDEX · depends on: VZ-10, VZ-11, VZ-12, VZ-13
@@ -121,6 +120,7 @@ _Nothing in progress._
 ### VZ-19 · Send to moderation and publish
 `ops` · `P1` · `XS` · YANDEX · depends on: VZ-16, VZ-17, VZ-18, VZ-41
 - [ ] the game is public; remarks of the moderators are fixed (the queue for a new developer can take several weeks)
+- [ ] new games are accepted in a limited number a day (December 2026): if the button is closed, try again on another day
 
 ### VZ-20 · Worker with static assets for the site
 `ops` · `P1` · `S` · SITE · depends on: VZ-7
