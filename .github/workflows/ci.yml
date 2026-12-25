@@ -1,4 +1,4 @@
-# One short job (CLAUDE.md, rule 11): the repository is private and every started minute counts.
+# One short job (CLAUDE.md, rule 11): the owner's repositories share one limit of minutes.
 name: CI
 
 on:

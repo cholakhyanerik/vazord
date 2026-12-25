@@ -2,6 +2,10 @@
 
 Choices made without asking ([CLAUDE.md](CLAUDE.md), rule 12). Newest first: what, why, what else was possible.
 
+## D-008 · 2026-12-25 · The GitHub repository is public
+The owner's decision; it replaces D-003. Before the change every version of every file, all commit messages and authors were
+checked for secrets and private details: nothing was found. No licence is given, so all rights stay with the owner.
+
 ## D-007 · 2026-12-25 · Code comments stay Russian, documents are English
 The code was written with Russian comments, and one language per file reads better. Rule 7 asks for English documents,
 so CLAUDE.md, README, TASKS, CHANGELOG, DECISIONS, rules, skills and commit messages are English.
@@ -18,7 +22,7 @@ paying, accepting a contract, holding their phone. These cards are marked `owner
 Blender's Python module (`bpy` 5.3.1) is published only for Python 3.13. The game itself follows the system (3.15).
 Revisit when `bpy` supports the system version (`update-deps` checks it).
 
-## D-003 · 2026-12-25 · The GitHub repository is private
+## D-003 · 2026-12-25 · The GitHub repository is private (replaced by D-008)
 The board holds launch and income plans, and a public repository cannot be made secret again. A private one can be opened
 later. The price is Actions minutes, so CI is one short job that runs only when code changes.
 

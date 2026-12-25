@@ -2,6 +2,11 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/).
 
+## [0.1.2] - 2026-12-25
+
+### Changed
+- The GitHub repository is public. The documents say so and name what must never be written in them.
+
 ## [0.1.1] - 2026-12-25
 
 ### Added

@@ -19,6 +19,6 @@ paths:
 
 ## GitHub Actions (rule 11)
 - One Ubuntu job, only when code, tests or tooling change, cancelled by a newer push, at most five minutes.
-- The repository is private: every started minute counts. No schedules, no matrix, no browser tests, no deploys from CI.
+- The repository is public, so this job does not use up the shared minutes, but it could become private again: keep it small. No schedules, no matrix, no browser tests, no deploys from CI.
 - Run the checks locally before a push, push once per task, look at the run once.
 - Actions are pinned to a full commit SHA with the version in a comment; `permissions: contents: read`; no `pull_request_target`.

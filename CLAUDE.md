@@ -13,7 +13,7 @@ a phone: three lanes, jumps, slides, dram coins and Mount Ararat on the horizon.
 - **Content:** 6 maps, 3 characters with visible upgrades, daily gift, daily goals, Armenian word of the day.
 - **Stack:** Python 3.15 · Flask + waitress · SQLite · plain ES modules + three.js (vendored, no build step) ·
   uv · pytest · ruff.
-- **Repo:** `github.com/cholakhyanerik/vazord`, private, branch `main`. The road to 1.0 is in [TASKS.md](TASKS.md).
+- **Repo:** `github.com/cholakhyanerik/vazord`, public, branch `main`. The road to 1.0 is in [TASKS.md](TASKS.md).
 
 ## Architecture
 
@@ -72,7 +72,8 @@ uv run --no-project python .claude/skills/cleanup/cleanup.py   # remove junk
    (`finish-task`). *Why:* the documents stay as current as the code.
 8. **Commit and push after every task, without asking** (`gh` is signed in). Never force-push.
    *Why:* finished work is never lost.
-9. **Security is a top priority.** No secrets or private details in the repo (the guard hook scans every commit);
+9. **Security is a top priority.** The repo is public and its history stays visible: no secrets, private details, income
+   figures or partner names in files, cards and commits (the guard hook scans every commit for secrets and details);
    everything from a browser is untrusted; no player data leaves the game beyond what the player sends.
    *Why:* anyone on the internet can open the game.
 10. **Clean up after the push:** temporary files, caches, scratch (`cleanup`). *Why:* junk ends up in builds.
