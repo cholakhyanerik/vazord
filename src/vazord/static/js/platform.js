@@ -8,16 +8,17 @@ const late = (ms, what) => wait(ms).then(() => { throw new Error(`${what}: не�
 class Web {
   language = null; // язык выбирает браузер
   sdk = null;
+  hasCloud = false; // у кого true, у того есть readCloud и writeCloud
   ready() {}
   play() {}
   rest() {}
   onHold() {}
-  async readCloud() { return null; }
-  writeCloud() {}
 }
 
 /** Яндекс Игры. Документация: https://yandex.ru/dev/games/doc/ru/sdk/sdk-about */
 class Yandex extends Web {
+  hasCloud = true;
+
   constructor(sdk) {
     super();
     this.sdk = sdk;

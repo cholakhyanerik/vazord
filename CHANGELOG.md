@@ -2,6 +2,24 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/).
 
+## [0.1.3] - 2026-12-25
+
+### Added
+- Tests of the browser code run with `uv run pytest`, starting with saves on two devices (VZ-1).
+
+### Changed
+- The cloud is written only when there is something new, not at every start.
+
+### Fixed
+- Progress in the cloud could be lost on Yandex Games:
+  - a browser whose own storage is blocked or full started the game from zero and then wrote that over the cloud;
+  - after a session in which the Yandex SDK did not answer, a new device could replace a larger purse with its own;
+  - a device that was only opened without a connection counted as the newer one and took back drams earned elsewhere;
+  - a device with a slow clock lost what was played on it.
+- The daily gift no longer falls back to an earlier step and is not given twice a day when a player changes devices. A clock
+  that was once set ahead no longer blocks the gift on every device.
+- A damaged save no longer stops the game from starting: only the damaged part is dropped.
+
 ## [0.1.2] - 2026-12-25
 
 ### Changed

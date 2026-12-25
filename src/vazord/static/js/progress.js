@@ -1,10 +1,6 @@
 // Прогресс игрока: драмы, персонажи, карты, задания дня, слово, подарки, прокачка.
 // Правила и суммы приходят из vazord/progress.py и vazord/garage.py. Здесь нет ни графики, ни страницы.
-import { load, save } from './store.js';
-
-/** Дата по часам игрока: день сменяется в его полночь. */
-const localDay = (date) =>
-  [date.getFullYear(), date.getMonth() + 1, date.getDate()].map((n) => String(n).padStart(2, '0')).join('-');
+import { load, localDay, save } from './store.js';
 
 /** Номер дня: одинаковый у всех, у кого сегодня одно и то же число. */
 const dayNumber = (day) => Math.round(Date.parse(`${day}T00:00:00Z`) / 864e5);
@@ -24,7 +20,8 @@ export class Progress {
     this.owned = new Set(load('owned', []));
     this.ownedMaps = new Set(load('maps', []));
     this.trained = load('stats', {}); // персонаж → { качество: уровень }
-    this.upgrades = { magnet: 0, coffee: 0, lavash: 0, ...load('upgrades', {}) };
+    const bought = load('upgrades', {});
+    this.upgrades = Object.fromEntries(['magnet', 'coffee', 'lavash'].map((key) => [key, Math.min(bought[key] ?? 0, progress.upgradePrices.length)]));
     this.gift = { step: 0, last: '', ...load('gift', {}) };
     this.daily = load('daily', {});
     this.base = {};
@@ -109,7 +106,7 @@ export class Progress {
 
   // ---------- прокачка персонажа ----------
   level(character, stat) {
-    return this.trained[character.key]?.[stat.key] ?? 0;
+    return Math.min(this.trained[character.key]?.[stat.key] ?? 0, stat.values.length - 1);
   }
 
   /** Уровни всех качеств: { jump: 3, … }. */

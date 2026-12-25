@@ -2,6 +2,12 @@
 
 Choices made without asking ([CLAUDE.md](CLAUDE.md), rule 12). Newest first: what, why, what else was possible.
 
+## D-009 · 2026-12-25 · What "newer" means for a save
+A save is newer only when something in it has changed: opening the game is not playing. Its time is always later than the save it
+is based on, so a slow clock does not matter. The daily gift belongs to what never shrinks: the higher step and the later day win.
+Two losses remain and are cards, not fixes, because they need a new saved value and syncing during play: drams earned while
+the cloud could not be read (VZ-39) and a tab left open while another device plays (VZ-40).
+
 ## D-008 · 2026-12-25 · The GitHub repository is public
 The owner's decision; it replaces D-003. Before the change every version of every file, all commit messages and authors were
 checked for secrets and private details: nothing was found. No licence is given, so all rights stay with the owner.

@@ -24,7 +24,12 @@ paths:
 ## Saves
 - The browser always keeps the progress (`vazord.*` keys); a platform with a cloud keeps a copy.
 - Write to the cloud only after it has been read: otherwise an old device erases newer progress.
-- `merge()` never takes away what was earned. A new saved key goes into `KEYS`, and into the right group of `merge()`.
+- `merge()` never takes away what was earned. A new saved key goes into `PROGRESS` in `store.js` with a check of its value, and into
+  the right group of `merge()`. Without a check it is neither loaded nor sent.
+- Saves are untrusted: a value that fails its check is dropped, because an error at start would lock the player out for good.
+- `savedAt` moves only when a value has changed (the menu saves the character at every start, and that is not playing) and never back.
+- `synced` means that a real cloud has been read (`hasCloud`). The site, or an SDK that did not answer, never sets it.
+- `localStorage` may be blocked or full (a game inside another page, a private window), so `load()` prefers `memory`.
 - Language, sound and name are settings of the device and do not go to the cloud.
 
 ## Names

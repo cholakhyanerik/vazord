@@ -27,9 +27,9 @@ await connectCloud(platform);
 
 // ---------- язык ----------
 const RUSSIAN_NEAR = ['be', 'kk', 'ky', 'tg', 'tk', 'uk', 'uz']; // своего перевода нет, русский ближе английского
-const known = (code) => (code in content.languages ? code : RUSSIAN_NEAR.includes(code) ? 'ru' : null);
+const known = (code) => (Object.hasOwn(content.languages, code) ? code : RUSSIAN_NEAR.includes(code) ? 'ru' : null);
 let language = load('language', null);
-if (!(language in content.languages)) {
+if (!Object.hasOwn(content.languages, language)) {
   const wanted = platform.language ? [platform.language] : navigator.languages ?? [navigator.language];
   language = wanted.map((code) => known(code.slice(0, 2))).find(Boolean) ?? 'en';
 }

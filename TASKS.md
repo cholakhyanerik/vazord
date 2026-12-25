@@ -9,7 +9,7 @@ The board of **Vazord**, kept like Jira or Trello and updated in every session (
 - `owner`: the last step needs the owner in person (their account, a payment, a contract). Everything else is prepared.
 - Bugs are not filed: they are fixed in the session that finds them (rule 6).
 
-**Next free ID:** VZ-39
+**Next free ID:** VZ-41
 
 ## Milestone 1.0: Vazord is out
 
@@ -33,24 +33,28 @@ _Nothing in progress._
 
 ## To Do
 
-### VZ-1 · Test how saves from two devices are merged
-`test` · `P1` · `XS` · QA · depends on: —
-- [ ] `node --test tests/js` runs from pytest, so CI and the Stop hook run it too
-- [ ] `merge()` in `store.js`: the newer device wins for coins and daily goals; records, upgrades, characters and maps never
-      shrink; a device that has never seen the cloud keeps the larger purse
+### VZ-39 · Add up drams earned on two devices
+`feature` · `P1` · `S` · QA · depends on: —
+- [ ] drams earned while the cloud could not be read are added to the cloud's purse; today the newer device replaces the other purse
+- [ ] the purse at the last meeting with the cloud is kept as the starting point; an old save without it works as today
+
+### VZ-40 · An open tab notices progress made on another device
+`feature` · `P1` · `S` · QA · depends on: VZ-39
+- [ ] a tab left open merges with the cloud before it writes; today it overwrites what was earned elsewhere in the meantime
+- [ ] the menu shows the merged progress; the limits of the platform on requests are respected
 
 ### VZ-2 · Test the daily goals, gift and word
-`test` · `P1` · `S` · QA · depends on: VZ-1
+`test` · `P1` · `S` · QA · depends on: —
 - [ ] three goals a day, never two of one kind; a new day resets them
 - [ ] one gift a day; a clock turned back gives nothing; a missed day keeps the step
 - [ ] letters are taken in order and the word pays once
 
 ### VZ-3 · Test purchases and upgrades
-`test` · `P1` · `XS` · QA · depends on: VZ-1
+`test` · `P1` · `XS` · QA · depends on: —
 - [ ] nothing is bought twice or without enough drams; prices follow the level; `perks()` matches `garage.py`
 
 ### VZ-4 · Test the running physics
-`test` · `P1` · `S` · QA · depends on: VZ-1
+`test` · `P1` · `S` · QA · depends on: —
 - [ ] time in the air is the same at every jump level; the base jump clears every `low` obstacle; a slide passes every `high` one
 - [ ] a side hit is forgiven once per recovery time; lavash and a spare life each take one hit
 

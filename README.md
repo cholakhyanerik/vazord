@@ -8,7 +8,7 @@ A 3D endless runner through Yerevan that plays in the browser, on a computer and
 - Three characters with their own talents; every upgrade is visible on them.
 - Armenian, Russian and English.
 
-> Status: **0.1.2**. The game works; the release on Yandex Games and on vazord.com is being prepared. See [TASKS.md](TASKS.md).
+> Status: **0.1.3**. The game works; the release on Yandex Games and on vazord.com is being prepared. See [TASKS.md](TASKS.md).
 
 ## Start
 
@@ -30,7 +30,7 @@ uv run vazord
 | `uv run vazord --debug` | restarts when the code changes |
 | `uv run vazord --yandex` | the archive for Yandex Games, `dist/vazord-yandex.zip` |
 | `uv run vazord --export dist/site --ads off` | a version without a server, for any static host |
-| `uv run pytest` | tests |
+| `uv run pytest` | tests; those of the browser code need Node 22.15 or newer |
 | `uv run ruff check .` | linter |
 
 ## Controls
