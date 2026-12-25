@@ -27,6 +27,9 @@ paths:
 - `merge()` never takes away what was earned. A new saved key goes into `PROGRESS` in `store.js` with a check of its value, and into
   the right group of `merge()`. Without a check it is neither loaded nor sent.
 - Saves are untrusted: a value that fails its check is dropped, because an error at start would lock the player out for good.
+- The purse is one account per device (`purse`: earned, spent); `coins` is their sum. Change drams only with `save('coins', n)`: it writes
+  the difference to the account of this device. The numbers of an account never go down. What `merge()` itself writes goes to `shared`.
+- The name of the account is random and lives in the browser. It goes only into the player's own cloud save.
 - `savedAt` moves only when a value has changed (the menu saves the character at every start, and that is not playing) and never back.
 - `synced` means that a real cloud has been read (`hasCloud`). The site, or an SDK that did not answer, never sets it.
 - `localStorage` may be blocked or full (a game inside another page, a private window), so `load()` prefers `memory`.

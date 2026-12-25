@@ -9,7 +9,7 @@ The board of **Vazord**, kept like Jira or Trello and updated in every session (
 - `owner`: the last step needs the owner in person (their account, a payment, a contract). Everything else is prepared.
 - Bugs are not filed: they are fixed in the session that finds them (rule 6).
 
-**Next free ID:** VZ-43
+**Next free ID:** VZ-45
 
 ## Milestone 1.0: Vazord is out
 
@@ -33,13 +33,8 @@ _Nothing in progress._
 
 ## To Do
 
-### VZ-39 · Add up drams earned on two devices
-`feature` · `P1` · `S` · QA · depends on: —
-- [ ] drams earned while the cloud could not be read are added to the cloud's purse; today the newer device replaces the other purse
-- [ ] the purse at the last meeting with the cloud is kept as the starting point; an old save without it works as today
-
 ### VZ-40 · An open tab notices progress made on another device
-`feature` · `P1` · `S` · QA · depends on: VZ-39
+`feature` · `P1` · `S` · QA · depends on: —
 - [ ] a tab left open merges with the cloud before it writes; today it overwrites what was earned elsewhere in the meantime
 - [ ] the menu shows the merged progress; the limits of the platform on requests are respected
 
@@ -138,7 +133,8 @@ _Nothing in progress._
 
 ### VZ-22 · Privacy page
 `docs` · `P1` · `S` · SITE · depends on: VZ-20
-- [ ] hy, ru and en; says what is kept in the browser, what the leaderboard stores and what ad networks do
+- [ ] hy, ru and en; says what is kept in the browser and the cloud save (also the random name of the device), what the leaderboard
+      stores and what ad networks do
 
 ### VZ-42 · Show the game in the European Union
 `research` · `P2` · `XS` · YANDEX · `owner` (accepts the terms) · depends on: VZ-22
@@ -215,3 +211,12 @@ _Nothing in progress._
 ### VZ-38 · Fourth character: the snake
 `feature` · `P3` · `S` · GROWTH · depends on: VZ-6
 - [ ] `_snake.py` becomes `snake.py` with gear for all four qualities; seen running in the browser
+
+### VZ-43 · Refund a purchase made twice
+`feature` · `P3` · `S` · QA · depends on: —
+- [ ] the same character, map or level bought on two devices before they met costs the player only once
+
+### VZ-44 · Join the accounts of forgotten devices
+`chore` · `P3` · `S` · QA · depends on: —
+- [ ] the save stays small when a browser is cleared again and again; no drams are lost or doubled by joining
+- [ ] a save that the platform refuses because of its size is noticed, not swallowed

@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/).
 
+## [0.1.4] - 2026-12-25
+
+### Changed
+- Drams earned on several devices add up, also when a device was offline. Before, the device played last replaced the purse
+  of the others. Drams spent offline stay spent (VZ-39).
+- Opening the game on two devices in turn no longer writes to the cloud when nothing is new, and two devices with equal dates
+  no longer overwrite each other's choice of character for ever.
+
 ## [0.1.3] - 2026-12-25
 
 ### Added

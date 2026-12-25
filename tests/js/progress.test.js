@@ -5,7 +5,7 @@ import { beforeEach, mock, test } from 'node:test';
 import { gameContent, open, storage } from './browser.js';
 
 const content = gameContent();
-const KEYS = ['coins', 'records', 'owned', 'maps', 'upgrades', 'stats', 'gift', 'daily', 'character', 'map', 'savedAt', 'synced'];
+const KEYS = ['coins', 'purse', 'records', 'owned', 'maps', 'upgrades', 'stats', 'gift', 'daily', 'character', 'map', 'savedAt', 'synced'];
 const BONUSES = Object.keys(content.rules.bonusTime);
 const JUNK = [null, 5, -1, 1e999, 'x', true, [], [null, 7], {}, { centre: null, cat: null, evil: 1 }, { centre: 5, cat: { jump: null } },
   { centre: { score: 'x' }, cat: { jump: 2.5 } }, { magnet: 99, step: 'x', last: {}, day: '2026-12-25' },

@@ -2,11 +2,20 @@
 
 Choices made without asking ([CLAUDE.md](CLAUDE.md), rule 12). Newest first: what, why, what else was possible.
 
+## D-010 · 2026-12-25 · The purse is an account per device
+Every device writes only its own account: how much it earned and spent. The numbers only grow, so accounts merge by the larger
+number, any number of times, in any order and without clocks; the purse is their sum. If the same drams were spent on two devices
+offline, the debt is forgiven. That and the sum of an old save go to one account, `shared`, because several devices may write them
+at once. Browsers that refuse to store anything use the account `guest`; one that is cleared later starts a new account (VZ-44).
+Accepted for now: the same thing bought on two devices that had not met is paid for twice (VZ-43).
+Other option, first written on the card: keep the purse of the last meeting with the cloud and add the difference. A write that
+arrived without the device knowing it would then be counted twice.
+
 ## D-009 · 2026-12-25 · What "newer" means for a save
 A save is newer only when something in it has changed: opening the game is not playing. Its time is always later than the save it
 is based on, so a slow clock does not matter. The daily gift belongs to what never shrinks: the higher step and the later day win.
-Two losses remain and are cards, not fixes, because they need a new saved value and syncing during play: drams earned while
-the cloud could not be read (VZ-39) and a tab left open while another device plays (VZ-40).
+One loss remains and is a card, because it needs syncing during play: a tab left open while another device plays (VZ-40). Drams
+earned while the cloud could not be read are solved by D-010.
 
 ## D-008 · 2026-12-25 · The GitHub repository is public
 The owner's decision; it replaces D-003. Before the change every version of every file, all commit messages and authors were
