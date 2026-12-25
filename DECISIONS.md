@@ -2,6 +2,14 @@
 
 Choices made without asking ([CLAUDE.md](CLAUDE.md), rule 12). Newest first: what, why, what else was possible.
 
+## D-011 · 2026-12-25 · An open tab reads the cloud before it writes
+What was read less than 30 seconds ago is trusted, so a write goes out at once; otherwise the cloud is read and merged first. This
+stays inside the limits of Yandex Games: 20 `getPlayer`, 100 `getData` and 100 `setData` in five minutes. If the read fails, nothing
+is written and it is tried again after 30 seconds; the browser keeps the progress. A browser that stores nothing writes when the page
+closes even without a fresh read: its own drams would be lost for good, the other device still has its copy. Daily goals of one day
+are joined, not taken from the newer device (this changes D-009). Other option: ask the cloud on a timer all the time. It spends
+requests while nobody plays.
+
 ## D-010 · 2026-12-25 · The purse is an account per device
 Every device writes only its own account: how much it earned and spent. The numbers only grow, so accounts merge by the larger
 number, any number of times, in any order and without clocks; the purse is their sum. If the same drams were spent on two devices
@@ -14,8 +22,7 @@ arrived without the device knowing it would then be counted twice.
 ## D-009 · 2026-12-25 · What "newer" means for a save
 A save is newer only when something in it has changed: opening the game is not playing. Its time is always later than the save it
 is based on, so a slow clock does not matter. The daily gift belongs to what never shrinks: the higher step and the later day win.
-One loss remains and is a card, because it needs syncing during play: a tab left open while another device plays (VZ-40). Drams
-earned while the cloud could not be read are solved by D-010.
+Drams earned while the cloud could not be read are solved by D-010, a tab left open while another device plays by D-011.
 
 ## D-008 · 2026-12-25 · The GitHub repository is public
 The owner's decision; it replaces D-003. Before the change every version of every file, all commit messages and authors were

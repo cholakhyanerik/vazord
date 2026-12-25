@@ -2,6 +2,16 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/).
 
+## [0.1.5] - 2026-12-25
+
+### Fixed
+- A tab left open no longer overwrites what was earned on another device in the meantime. It reads the cloud again before it
+  writes and when the player comes back to it; the menu, the garage and the finish show the new sums at once (VZ-40).
+- When the cloud does not answer at the start, the game asks again every 30 seconds instead of staying offline until the next start.
+- Daily goals, letters and ad gifts of one day are shared by all devices of a player: a reward is paid once, and the counters of
+  both devices are kept.
+- The second chance cannot be bought with drams that were spent on another device a moment ago.
+
 ## [0.1.4] - 2026-12-25
 
 ### Changed

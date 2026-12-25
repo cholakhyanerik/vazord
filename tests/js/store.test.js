@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { beforeEach, describe, mock, test } from 'node:test';
 
-import { closed, open, saved, storage } from './browser.js';
+import { closed, fire, open, pick, saved, settled, storage, turn } from './browser.js';
 
 const NOW = new Date(2026, 11, 25, 12).getTime(); // полдень по часам устройства
 const MINUTE = 60_000;
@@ -20,6 +20,7 @@ function at(now) {
 /** Яндекс Игры с облаком, одним на все устройства игрока. */
 class Cloud {
   writes = 0;
+  reads = 0;
   constructor(data = null) { this.data = data; }
 
   async init() {
@@ -28,6 +29,8 @@ class Cloud {
   }
 
   async getData() {
+    this.reads++;
+    if (this.delay) await new Promise((done) => setTimeout(done, this.delay));
     if (this.broken) throw new Error('облако не ответило');
     return this.data ? { vazord: structuredClone(this.data) } : {};
   }
@@ -50,7 +53,7 @@ async function visit(device, cloud) {
 
 function earn(store, drams) {
   store.save('coins', store.load('coins', 0) + drams);
-  store.send();
+  return store.send();
 }
 
 /** Одинаково, какое из устройств спрашивает: проверяем в обе стороны. */
@@ -64,8 +67,18 @@ describe('merge', () => {
     assert.deepEqual(purse, { shared: { earned: 5, spent: 0 } });
   });
 
-  test('задания дня и драмы без счетов — с того устройства, где играли позже', () => {
-    const early = { synced: true, savedAt: 1, coins: 900, daily: { day: '2026-12-25', done: ['runs-5'] } };
+  test('задания одного дня соединяются: награда за них одна на все устройства', () => {
+    const day = '2026-12-25';
+    const early = { synced: true, savedAt: 1, daily: { day, counts: { a: 5, b: 1 }, done: ['a'], all: true, letters: 1, adGifts: 3 } };
+    const later = { synced: true, savedAt: 2, daily: { day, counts: { b: 2, c: 1 }, done: ['c'], all: false, letters: 4, adGifts: 0 } };
+    bothWays(early, later, ({ daily: { done, ...rest } }) => {
+      assert.deepEqual(rest, { day, counts: { a: 5, b: 2, c: 1 }, all: true, letters: 4, adGifts: 3 });
+      assert.deepEqual(done.toSorted(), ['a', 'c']);
+    });
+  });
+
+  test('задания другого дня и драмы без счетов — с того устройства, где играли позже', () => {
+    const early = { synced: true, savedAt: 1, coins: 900, daily: { day: '2026-12-24', done: ['runs-5'] } };
     const later = { synced: true, savedAt: 2, coins: 100, daily: { day: '2026-12-25', done: [] } };
     bothWays(early, later, (result) => {
       assert.equal(result.coins, 100); // потрачено, а не потеряно
@@ -376,5 +389,145 @@ describe('кошелёк на нескольких устройствах', () =
     await visit(phone, cloud);
     mock.timers.tick(5000);
     assert.equal((await visit(laptop, cloud)).load('coins'), 5030);
+  });
+});
+
+describe('вкладка осталась открытой, а играли на другом устройстве', () => {
+  /** Открыли на компьютере, потом десять минут играли на телефоне. */
+  async function twoTabs() {
+    const cloud = new Cloud(), laptop = storage(), phone = storage(), tab = await visit(laptop, cloud);
+    let news = 0;
+    tab.onNews(() => news++);
+    await earn(tab, 100);
+    mock.timers.tick(10 * MINUTE);
+    const other = await visit(phone, cloud);
+    other.save('owned', ['usach']);
+    await earn(other, 5000);
+    pick(laptop);
+    return { cloud, laptop, phone, tab, news: () => news };
+  }
+
+  test('запись не затирает чужое', async () => {
+    const { cloud, phone, tab, news } = await twoTabs();
+    await earn(tab, 10);
+    assert.equal(cloud.data.coins, 5110);
+    assert.deepEqual(cloud.data.owned, ['usach']);
+    assert.equal(tab.load('coins'), 5110);
+    assert.equal(news(), 1);
+    assert.equal((await visit(phone, cloud)).load('coins'), 5110);
+  });
+
+  test('вернулись во вкладку — прогресс уже новый, а облако не тронуто', async () => {
+    const { cloud, laptop, tab, news } = await twoTabs(), { writes } = cloud;
+    await turn(laptop, true);
+    await turn(laptop, false);
+    assert.equal(tab.load('coins'), 5100);
+    assert.equal(news(), 1);
+    mock.timers.tick(5000);
+    assert.equal(cloud.writes, writes);
+  });
+
+  test('облако не ответило перед записью — отправим позже и ничего не затрём', async () => {
+    const { cloud, tab } = await twoTabs(), { writes } = cloud;
+    cloud.broken = true;
+    await earn(tab, 10);
+    assert.equal(cloud.writes, writes);
+    cloud.broken = false;
+    mock.timers.tick(30_000);
+    await settled();
+    assert.equal(cloud.data.coins, 5110);
+  });
+
+  test('связь появилась посреди игры — прогресс сводится без перезапуска', async () => {
+    const cloud = new Cloud();
+    await earn(await visit(storage(), cloud), 5000);
+    cloud.broken = true;
+    const store = await visit(storage(), cloud);
+    await earn(store, 30);
+    cloud.broken = false;
+    mock.timers.tick(30_000);
+    await settled();
+    assert.equal(store.load('coins'), 5030);
+    assert.equal(cloud.data.coins, 5030);
+  });
+
+  test('страницу скрыли сразу после забега — прогресс уходит немедленно', async () => {
+    const cloud = new Cloud(), phone = storage(), store = await visit(phone, cloud);
+    store.save('coins', 50);
+    turn(phone, true);
+    assert.equal(cloud.data.coins, 50);
+  });
+
+  test('закрыли страницу, не дождавшись облака: прогресс либо в браузере, либо в облаке', async () => {
+    for (const device of [storage(), closed]) {
+      const cloud = new Cloud(), store = await visit(device, cloud);
+      await earn(store, 10);
+      mock.timers.tick(MINUTE);
+      store.save('coins', 300);
+      turn(device, true);
+      fire(device, 'pagehide');
+      if (device === closed) assert.equal(cloud.data.coins, 300);
+      else assert.equal(saved(device, 'coins'), 300);
+    }
+  });
+
+  test('ошибка на экране не мешает отправить прогресс', async () => {
+    const { cloud, tab } = await twoTabs();
+    tab.onNews(() => { throw new Error('экран'); });
+    mock.method(console, 'error', () => {});
+    await earn(tab, 10);
+    assert.equal(cloud.data.coins, 5110);
+  });
+
+  test('две открытые вкладки с равными датами договариваются', async () => {
+    const cloud = new Cloud({ synced: true, savedAt: NOW + 600 * MINUTE, coins: 0 }), devices = [storage(), storage()], tabs = [];
+    for (const device of devices) tabs.push(await visit(device, cloud));
+    mock.timers.tick(MINUTE);
+    cloud.broken = true;
+    for (const [i, name] of ['penka', 'usach'].entries()) {
+      pick(devices[i]);
+      tabs[i].save('character', name);
+      mock.timers.tick(1000);
+      await settled();
+    }
+    cloud.broken = false;
+    let writes = 0;
+    for (let i = 0; i < 8; i++) {
+      pick(devices[i % 2]);
+      mock.timers.tick(MINUTE);
+      await turn(devices[i % 2], false);
+      if (i === 3) writes = cloud.writes;
+    }
+    assert.equal(tabs[0].load('character'), tabs[1].load('character'));
+    assert.equal(cloud.writes, writes);
+  });
+
+  describe('пять минут укладываются в пределы Яндекса', () => {
+    const every = (seconds, act) => (second, ...rest) => second % seconds === 0 && act(second, ...rest);
+    const reward = (_, store) => store.save('coins', store.load('coins', 0) + 1);
+    const switching = (second, _, device) => turn(device, second % 2 === 0);
+    for (const [name, act] of [
+      ['награда каждую секунду', every(1, reward)],
+      ['забег кончается каждые десять секунд', every(10, (_, store) => earn(store, 1))],
+      ['вкладку переключают каждую секунду', every(1, switching)],
+    ]) {
+      for (const [weather, setup] of [
+        ['облако отвечает', () => {}],
+        ['облако не отвечает', (cloud) => { cloud.broken = true; }],
+        ['облако отвечает через семь секунд', (cloud) => { cloud.delay = 7000; }],
+      ]) {
+        test(`${name}, ${weather}`, async () => {
+          const cloud = new Cloud(), device = storage(), store = await visit(device, cloud);
+          setup(cloud);
+          for (let second = 0; second < 300; second++) {
+            act(second, store, device);
+            mock.timers.tick(1000);
+            await settled();
+          }
+          assert.ok(cloud.reads <= 12, `чтений: ${cloud.reads}`); // у getPlayer предел 20
+          assert.ok(cloud.writes <= 70, `записей: ${cloud.writes}`); // у setData — 100
+        });
+      }
+    }
   });
 });

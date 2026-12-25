@@ -1,6 +1,6 @@
 [project]
 name = "vazord"
-version = "0.1.4"
+version = "0.1.5"
 description = "A 3D endless runner through Yerevan that plays in the browser"
 readme = "README.md"
 authors = [{ name = "Erik Cholakhyan" }]

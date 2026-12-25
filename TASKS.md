@@ -9,7 +9,7 @@ The board of **Vazord**, kept like Jira or Trello and updated in every session (
 - `owner`: the last step needs the owner in person (their account, a payment, a contract). Everything else is prepared.
 - Bugs are not filed: they are fixed in the session that finds them (rule 6).
 
-**Next free ID:** VZ-45
+**Next free ID:** VZ-46
 
 ## Milestone 1.0: Vazord is out
 
@@ -32,11 +32,6 @@ _Nothing in progress._
 ---
 
 ## To Do
-
-### VZ-40 · An open tab notices progress made on another device
-`feature` · `P1` · `S` · QA · depends on: —
-- [ ] a tab left open merges with the cloud before it writes; today it overwrites what was earned elsewhere in the meantime
-- [ ] the menu shows the merged progress; the limits of the platform on requests are respected
 
 ### VZ-2 · Test the daily goals, gift and word
 `test` · `P1` · `S` · QA · depends on: —
@@ -96,9 +91,9 @@ _Nothing in progress._
 
 ### VZ-41 · Contract with Yandex Games
 `ops` · `P1` · `XS` · YANDEX · `owner` (contract and bank details) · depends on: —
-- [ ] the form of the Yandex Advertising Network is sent with the same login as the console: the console's own contract is closed
-      without a date, and support confirmed this way for an individual from Armenia
-- [ ] the offer is accepted (a letter comes), so ads can be switched on
+- [ ] payout details are sent in the partner interface of the Yandex Advertising Network (Documents → Change banking details, or
+      Settings → Payouts)
+- [ ] the offer is accepted before the trial period of two months ends: after it ads stop until it is
 
 ### VZ-15 · Draft on Yandex Games
 `ops` · `P1` · `XS` · YANDEX · depends on: VZ-10, VZ-11, VZ-12, VZ-13
@@ -107,6 +102,7 @@ _Nothing in progress._
 ### VZ-16 · Test the draft with the debug panel
 `test` · `P1` · `S` · YANDEX · depends on: VZ-15
 - [ ] language (ru, hy, en), pause and silence on request, all three ad places, progress after a reload
+- [ ] an open tab sees what was earned in another browser: the documentation does not say whether `getData()` keeps a copy
 
 ### VZ-17 · Play the draft on a real phone
 `test` · `P1` · `XS` · YANDEX · `owner` (their phone) · depends on: VZ-16
@@ -114,11 +110,11 @@ _Nothing in progress._
 
 ### VZ-18 · Turn on monetisation
 `ops` · `P1` · `XS` · YANDEX · depends on: VZ-15, VZ-41
-- [ ] rewarded video is on in the draft
+- [ ] rewarded video is on in the draft; Yandex creates the ad blocks by itself after the game is published, no site is added by hand
 - [ ] it is checked on yandex.ru and on yandex.com: the documentation describes separate ads for each
 
 ### VZ-19 · Send to moderation and publish
-`ops` · `P1` · `XS` · YANDEX · depends on: VZ-16, VZ-17, VZ-18, VZ-41
+`ops` · `P1` · `XS` · YANDEX · depends on: VZ-16, VZ-17, VZ-18
 - [ ] the game is public; remarks of the moderators are fixed (the queue for a new developer can take several weeks)
 - [ ] new games are accepted in a limited number a day (December 2026): if the button is closed, try again on another day
 
@@ -220,3 +216,7 @@ _Nothing in progress._
 `chore` · `P3` · `S` · QA · depends on: —
 - [ ] the save stays small when a browser is cleared again and again; no drams are lost or doubled by joining
 - [ ] a save that the platform refuses because of its size is noticed, not swallowed
+
+### VZ-45 · Storage of the platform on iOS
+`feature` · `P2` · `XS` · YANDEX · depends on: —
+- [ ] on Yandex Games the browser copy goes through `ysdk.getStorage()`, which the documentation recommends for iOS; old saves are kept

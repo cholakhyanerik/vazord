@@ -27,11 +27,36 @@ registerHooks({
 });
 let visits = 0;
 
-/** Страницу открыли заново: модули игры ничего не помнят о прошлом запуске, а хранилище устройства прежнее. */
-export async function open(device, ...modules) {
+const listeners = new Map(); // устройство → что его страница делает по событиям
+
+/** Взяли в руки это устройство: страница, открытая на нём раньше, видит своё хранилище. */
+export function pick(device) {
   Object.defineProperty(globalThis, 'localStorage', { value: device, configurable: true, writable: true });
   globalThis.window = globalThis;
-  globalThis.addEventListener = () => {};
+  globalThis.document = { hidden: false };
+  globalThis.addEventListener = (name, listener) => listeners.get(device).push([name, listener]);
+}
+
+/** На странице этого устройства случилось событие. */
+export function fire(device, event) {
+  for (const [name, listener] of listeners.get(device)) if (name === event) listener({ type: event });
+}
+
+/** Страницу на этом устройстве скрыли или показали снова. */
+export async function turn(device, hidden) {
+  pick(device);
+  document.hidden = hidden;
+  fire(device, 'visibilitychange');
+  await settled();
+}
+
+/** Всё, что ждало ответа площадки, закончилось. */
+export const settled = () => new Promise((done) => setImmediate(() => setImmediate(done)));
+
+/** Страницу открыли заново: модули игры ничего не помнят о прошлом запуске, а хранилище устройства прежнее. */
+export async function open(device, ...modules) {
+  listeners.set(device, []);
+  pick(device);
   const visit = ++visits;
   return Object.assign({}, ...await Promise.all(modules.map((name) => import(`../../src/vazord/static/js/${name}?open=${visit}`))));
 }

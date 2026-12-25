@@ -8,7 +8,7 @@ A 3D endless runner through Yerevan that plays in the browser, on a computer and
 - Three characters with their own talents; every upgrade is visible on them.
 - Armenian, Russian and English.
 
-> Status: **0.1.4**. The game works; the release on Yandex Games and on vazord.com is being prepared. See [TASKS.md](TASKS.md).
+> Status: **0.1.5**. The game works; the release on Yandex Games and on vazord.com is being prepared. See [TASKS.md](TASKS.md).
 
 ## Start
 

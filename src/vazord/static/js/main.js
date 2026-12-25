@@ -13,7 +13,7 @@ import { Runner } from './runner.js';
 import { Sound } from './sound.js';
 import { Sparks } from './sparks.js';
 import { Stage } from './stage.js';
-import { connectCloud, load, save, send } from './store.js';
+import { connectCloud, load, onNews, save, send } from './store.js';
 import { Track } from './track.js';
 
 const content = JSON.parse(document.getElementById('content').textContent);
@@ -288,6 +288,20 @@ function toMenu() {
   drawMenu();
 }
 
+// Тем временем играли на другом устройстве. Забег от этого не меняется, а суммы на экранах — да
+onNews(() => {
+  progress.restore();
+  if (screen === 'menu') {
+    progress.roll();
+    drawMenu();
+    if (!panels.root.hidden) panels.draw();
+  }
+  if (screen === 'garage') drawGarage();
+  if (screen === 'menu' || screen === 'garage') puppet.wear(progress.levels(content.characters[shown]));
+  if (screen === 'chance') offerPay();
+  if (screen === 'over') drawNext();
+});
+
 function play() {
   if (!$('loading').hidden) return; // улица ещё строится
   sound.wake();
@@ -337,16 +351,21 @@ function resume() {
 // ---------- второй шанс ----------
 const revivePrice = () => content.progress.revivePrices[revives] ?? null;
 
+const canPay = () => revivePrice() !== null && progress.coins + runner.purse >= revivePrice();
+
+function offerPay() {
+  $('chance-pay').hidden = !canPay();
+  if (canPay()) $('chance-pay').textContent = fill('chance_pay', { n: number(revivePrice()) });
+}
+
 function crashed() {
-  const price = revivePrice(), canPay = price !== null && progress.coins + runner.purse >= price;
   const canWatch = !adRevive && ads.ready('revive');
   // на первых метрах проще начать заново
-  if (runner.s < 100 || (!canPay && !canWatch)) return finish();
+  if (runner.s < 100 || (!canPay() && !canWatch)) return finish();
   hush();
   $('chance-score').textContent = number(runner.score);
   $('chance-ad').hidden = !canWatch;
-  $('chance-pay').hidden = !canPay;
-  if (canPay) $('chance-pay').textContent = fill('chance_pay', { n: number(price) });
+  offerPay();
   chanceLeft = CHANCE_TIME;
   setScreen('chance');
 }
@@ -360,6 +379,7 @@ function goOn() {
 }
 
 $('chance-pay').onclick = () => {
+  if (!canPay()) return offerPay(); // эти драмы только что потратили на другом устройстве
   // сначала тратим накопленное, потом собранное в этом забеге
   const price = revivePrice(), fromPurse = Math.min(price, progress.coins);
   progress.spend(fromPurse);

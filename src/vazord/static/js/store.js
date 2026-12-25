@@ -1,7 +1,9 @@
 // Прогресс игрока: в браузере всегда, а на площадке с облаком — ещё и там.
 // Если хранилище закрыто, игра просто живёт без него.
 
-const SEND_EVERY = 5000; // мс: у площадок есть предел запросов
+// Мс. У Яндекса за пять минут можно прочитать облако 20 раз (getPlayer), а записать — 100
+const SEND_EVERY = 5000;
+const READ_EVERY = 30_000;
 
 // ---------- что бывает в сохранении ----------
 // Хранилище и облако могли испортиться. Негодное значение отбрасываем: иначе игра не откроется уже никогда.
@@ -47,6 +49,11 @@ const written = {}; // ключ → последний записанный те
 let device = 'guest'; // имя счёта в кошельке; у браузеров, которые ничего не запоминают, оно общее
 let cloud = null;
 let timer = null;
+let unsent = false; // здесь есть то, чего нет в облаке
+let meeting = null; // чтение, которое ещё идёт
+let askedAt = 0; // когда облако спрашивали в последний раз
+let readAt = 0; // когда оно в последний раз ответило
+let news = () => {};
 
 // Раньше игра называлась Vazir: забираем прогресс, сохранённый под старым именем
 try {
@@ -119,16 +126,78 @@ export function save(key, value) {
   if (!changed) return; // игру только открыли: такое сохранение не новее того, что в облаке
   memory.savedAt = after(memory.savedAt);
   put('savedAt', memory.savedAt);
-  if (cloud && !timer) timer = setTimeout(send, SEND_EVERY);
+  if (!cloud) return;
+  unsent = true;
+  later(fresh() ? SEND_EVERY : 0); // давно не читали — спросим сразу, чтобы успеть до закрытия страницы
 }
 
 // ---------- облако ----------
-/** Отправить накопленное сейчас: конец забега, уход со страницы. */
-export function send() {
-  if (!cloud || !timer) return;
+/** Кого позвать, когда с другого устройства пришёл прогресс. Он обязан сразу перечитать сохранение. */
+export const onNews = (listener) => { news = listener; };
+
+const since = (time) => Math.abs(Date.now() - time); // abs — на случай, если часы перевели
+const fresh = () => since(readAt) < READ_EVERY;
+
+function later(ms) {
+  timer ??= setTimeout(() => {
+    timer = null;
+    sync();
+  }, ms);
+}
+
+function write() {
   clearTimeout(timer);
   timer = null;
+  unsent = false;
   cloud.writeCloud({ ...memory });
+}
+
+/** Читает облако и сводит с ним прогресс этой вкладки. Одно чтение на всех, и не чаще раза в READ_EVERY, даже неудачное. */
+function meet() {
+  const wait = READ_EVERY - since(askedAt);
+  if (!meeting && wait > 0) later(wait);
+  else meeting ??= ask().finally(() => { meeting = null; });
+  return meeting;
+}
+
+async function ask() {
+  askedAt = Date.now();
+  let data;
+  try {
+    data = await cloud.readCloud();
+  } catch (error) {
+    console.warn('Облачные сохранения недоступны', error);
+    later(READ_EVERY); // не прочитав, не пишем: можно затереть чужое
+    return;
+  }
+  // пока облако отвечало, игра могла сохранить новое, поэтому сводим с тем, что есть сейчас
+  const before = JSON.stringify(memory), met = readAt > 0;
+  Object.assign(memory, merge(memory, isObject(data) ? checked(data) : {}, met), { synced: true });
+  readAt = Date.now();
+  for (const [key, value] of Object.entries(memory)) put(key, value);
+  // без новостей не пишем: там могут играть прямо сейчас
+  unsent = Object.keys(memory).some((key) => JSON.stringify(memory[key]) !== JSON.stringify(data?.[key]));
+  if (unsent && met && memory.savedAt === data?.savedAt) put('savedAt', memory.savedAt = after(memory.savedAt)); // иначе две вкладки спорили бы
+  if (JSON.stringify(memory) === before) return;
+  try {
+    news();
+  } catch (error) {
+    console.error(error); // ошибка на экране не должна оставить прогресс неотправленным
+  }
+}
+
+/** Сверяется с облаком, если давно его не читали, и отправляет то, чего в нём нет. */
+async function sync() {
+  if (!fresh()) await meet();
+  if (unsent && fresh()) write();
+}
+
+/** Отправить накопленное сейчас: например, в конце забега. */
+export const send = async () => unsent && sync();
+
+/** Страница закрывается, ответа облака уже не дождаться. Прогресс лежит в браузере; если он ничего не хранит — пишем как есть. */
+function leave() {
+  if (unsent && readAt > 0 && (fresh() || device === 'guest')) write();
 }
 
 /** Дата по часам игрока: день сменяется в его полночь. */
@@ -144,10 +213,16 @@ function highest(a = {}, b = {}) {
   return result;
 }
 
-/** Сводит прогресс с двух устройств: драмы складываем, задания берём из свежего, достижения и шаг подарка не теряем. */
-export function merge(mine, theirs) {
-  // при равных датах прав тот, кто в облаке, иначе два устройства спорили бы без конца
-  const [fresh, old] = (mine.savedAt ?? 0) > (theirs.savedAt ?? 0) ? [mine, theirs] : [theirs, mine];
+const union = (a = [], b = []) => [...new Set([...a, ...b])];
+
+/**
+ * Сводит прогресс с двух устройств: драмы складываем, задания одного дня соединяем, достижения и шаг подарка не теряем.
+ * При равных датах прав тот, кто в облаке, иначе два устройства спорили бы без конца. Но если вкладка уже встречалась
+ * с облаком (met), там лежит её же запись, а у неё самой есть и то, что ещё не сохранено.
+ */
+export function merge(mine, theirs, met = false) {
+  const ahead = (mine.savedAt ?? 0) - (theirs.savedAt ?? 0);
+  const [fresh, old] = ahead > 0 || (met && ahead === 0) ? [mine, theirs] : [theirs, mine];
   const result = { ...old, ...fresh };
   const here = accounts(mine), there = accounts(theirs), purse = highest(there ?? {}, here ?? {});
   if (here && there) {
@@ -165,7 +240,15 @@ export function merge(mine, theirs) {
     const last = gifts.map((gift) => gift.last).sort().at(-1), today = localDay(new Date());
     result.gift = { step: Math.max(...gifts.map((gift) => gift.step)), last: last > today ? today : last };
   }
-  for (const key of ['owned', 'maps']) result[key] = [...new Set([...(theirs[key] ?? []), ...(mine[key] ?? [])])];
+  // задания одного дня — общие: иначе награду за них можно получить на каждом устройстве
+  if (mine.daily && theirs.daily && mine.daily.day === theirs.daily.day) {
+    const [a, b] = [theirs.daily, mine.daily];
+    result.daily = {
+      day: a.day, counts: highest(a.counts, b.counts), done: union(a.done, b.done), all: a.all || b.all,
+      letters: Math.max(a.letters, b.letters), adGifts: Math.max(a.adGifts, b.adGifts),
+    };
+  }
+  for (const key of ['owned', 'maps']) result[key] = union(theirs[key], mine[key]);
   for (const key of ['records', 'upgrades', 'stats']) result[key] = highest(theirs[key], mine[key]);
   return result;
 }
@@ -181,7 +264,7 @@ function nameDevice() {
   }
 }
 
-/** Читает облако до начала игры. Не ответило — играем с тем, что есть в браузере. */
+/** Читает облако до начала игры. Не ответило — играем с тем, что есть в браузере, а облако спросим ещё раз. */
 export async function connectCloud(platform) {
   device = nameDevice();
   const mine = known(Object.keys(PROGRESS).map((key) => [key, load(key)]));
@@ -189,18 +272,9 @@ export async function connectCloud(platform) {
   if (mine.purse && mine.coins !== undefined && accounts(mine)) mine.purse = settle(mine.purse, mine.coins, device);
   Object.assign(memory, mine);
   if (!platform.hasCloud) return; // и synced не ставим: SDK мог не ответить, а в облаке прогресс есть
-  let theirs;
-  try {
-    theirs = await platform.readCloud();
-  } catch (error) {
-    console.warn('Облачные сохранения недоступны', error);
-    return;
-  }
   cloud = platform;
-  Object.assign(memory, merge(mine, isObject(theirs) ? checked(theirs) : {}), { synced: true });
-  for (const [key, value] of Object.entries(memory)) put(key, value);
-  // сведённое нужно и другим устройствам, но без новостей не пишем: там могут играть прямо сейчас
-  if (Object.keys(memory).some((key) => JSON.stringify(memory[key]) !== JSON.stringify(theirs?.[key]))) timer = setTimeout(send, SEND_EVERY);
-  addEventListener('pagehide', send);
-  addEventListener('visibilitychange', () => document.hidden && send());
+  await meet();
+  if (unsent) later(SEND_EVERY);
+  addEventListener('pagehide', leave);
+  addEventListener('visibilitychange', () => (document.hidden ? send() : sync()));
 }

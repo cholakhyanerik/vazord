@@ -1,8 +1,8 @@
 // Прогресс игрока с настоящим содержимым игры.
 import assert from 'node:assert/strict';
-import { beforeEach, mock, test } from 'node:test';
+import { beforeEach, describe, mock, test } from 'node:test';
 
-import { gameContent, open, storage } from './browser.js';
+import { gameContent, open, storage, turn } from './browser.js';
 
 const content = gameContent();
 const KEYS = ['coins', 'purse', 'records', 'owned', 'maps', 'upgrades', 'stats', 'gift', 'daily', 'character', 'map', 'savedAt', 'synced'];
@@ -74,4 +74,101 @@ test('уровень выше последнего считается после
     for (const stat of content.stats) assert.equal(progress.trainPrice(character, stat), null);
   }
   assert.equal(progress.upgradePrice('magnet'), null);
+});
+
+describe('прогресс с другого устройства посреди игры', () => {
+  const [mission] = content.progress.missions[0], { id, kind } = mission;
+  let cloud, phone, store, progress;
+
+  /** На другом устройстве тем временем сохранили вот это, и игрок вернулся сюда. */
+  async function news(data) {
+    mock.timers.tick(60_000);
+    cloud = { ...cloud, ...data, savedAt: Date.now() };
+    await turn(phone, false);
+  }
+
+  beforeEach(async () => {
+    cloud = null;
+    phone = storage();
+    store = await open(phone, 'store.js', 'progress.js');
+    await store.connectCloud({ hasCloud: true, readCloud: async () => structuredClone(cloud), writeCloud(data) { cloud = structuredClone(data); } });
+    progress = new store.Progress(content);
+    store.onNews(() => progress.restore());
+  });
+
+  test('следующее сохранение не отменяет чужого', async () => {
+    progress.earn(100);
+    await store.send();
+    const before = progress.coins;
+    await news({ purse: { ...cloud.purse, 'd-other': { earned: 5000, spent: 0 } }, coins: before + 5000, owned: ['usach'] });
+    assert.equal(progress.coins, before + 5000);
+    progress.earn(10);
+    await store.send();
+    assert.equal(cloud.coins, before + 5010);
+    assert.deepEqual(cloud.owned, ['usach']);
+    assert.deepEqual(cloud.purse['d-other'], { earned: 5000, spent: 0 });
+  });
+
+  test('забег, который другое устройство уже видело, не считается дважды', async () => {
+    progress.startRun();
+    progress.missions = [mission]; // известное задание вместо сегодняшнего
+    progress.sync({ [kind]: 2 }, content.maps[0]);
+    progress.earn(1); // посреди забега что-то сохранилось и ушло в облако
+    await store.send();
+    await news({ daily: { ...cloud.daily, counts: { [id]: 3 } } }); // а там прибавили ещё
+    progress.sync({ [kind]: 2 }, content.maps[0]);
+    assert.equal(progress.count(mission), 3);
+    progress.sync({ [kind]: 3 }, content.maps[0]);
+    assert.equal(progress.count(mission), 4);
+  });
+
+  test('награды за задания не выплачиваются снова, когда другое устройство сохранилось позже', async () => {
+    progress.startRun();
+    const totals = Object.fromEntries(progress.missions.map((each) => [each.kind, each.goal]));
+    const play = () => content.maps.forEach((map) => progress.sync(totals, map));
+    play();
+    assert.ok(progress.daily.all);
+    const { coins } = progress;
+    await store.send();
+    await news({ daily: { ...cloud.daily, counts: {}, done: [], all: false, letters: 0, adGifts: 0 } });
+    play();
+    assert.equal(progress.coins, coins);
+  });
+
+  test('полночь посреди забега: вчерашнее не оплачивается заново и не портит новый день', async () => {
+    progress.startRun();
+    const totals = Object.fromEntries(content.progress.missions.flat().map((each) => [each.kind, each.goal]));
+    const play = () => content.maps.forEach((map) => progress.sync(totals, map));
+    play();
+    const { coins } = progress;
+    await store.send();
+    mock.timers.tick(13 * 60 * 60_000);
+    await news({ daily: { day: '2026-12-26', counts: {}, done: [], all: false, letters: 0, adGifts: 0 } });
+    const ids = (each) => each.missions.map(({ id }) => id), tomorrow = new store.Progress(content, () => new Date(2026, 11, 26, 12));
+    assert.deepEqual(ids(progress), ids(tomorrow));
+    const perRun = progress.missions.filter((each) => each.perRun); // рекорд забега засчитывается тому дню, в котором забег кончился
+    play();
+    assert.equal(progress.daily.day, '2026-12-26');
+    assert.deepEqual(progress.daily.done, perRun.map((each) => each.id));
+    assert.equal(progress.coins, coins + perRun.reduce((sum, each) => sum + each.reward, 0));
+  });
+
+  test('своя же запись в облаке не удваивает забег', async () => {
+    progress.startRun();
+    progress.missions = [mission]; // известное задание вместо сегодняшнего
+    progress.sync({ [kind]: 1 }, content.maps[0]);
+    progress.earn(1); // посреди забега что-то сохранилось и ушло в облако
+    await store.send();
+    progress.sync({ [kind]: 2 }, content.maps[0]);
+    mock.timers.tick(60_000);
+    await turn(phone, false);
+    progress.sync({ [kind]: 2 }, content.maps[0]);
+    assert.equal(progress.count(mission), 2);
+  });
+
+  test('вчерашние задания не возвращаются', async () => {
+    await news({ daily: { day: '2026-12-24', counts: { [id]: 2 }, done: [id], all: true, letters: 3, adGifts: 3 } });
+    assert.equal(progress.daily.day, progress.today);
+    assert.deepEqual(progress.daily.done, []);
+  });
 });

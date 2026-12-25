@@ -24,7 +24,11 @@ paths:
 
 ## Saves
 - The browser always keeps the progress (`vazord.*` keys); a platform with a cloud keeps a copy.
-- Write to the cloud only after it has been read: otherwise an old device erases newer progress.
+- Write to the cloud only after it has been read, at most 30 seconds before: otherwise an old device or an open tab erases newer
+  progress. Limits of Yandex Games in five minutes: 20 `getPlayer`, 100 `getData`, 100 `setData`; 200 KB for a player.
+- All reads go through `meet()`: one at a time and 30 seconds apart, also after a failure, or an outage would use up the limit.
+- `onNews()` in `store.js` calls the game when progress came from another device. `Progress.restore()` must run at once in it: an old sum
+  saved later would be booked as spent drams.
 - `merge()` never takes away what was earned. A new saved key goes into `PROGRESS` in `store.js` with a check of its value, and into
   the right group of `merge()`. Without a check it is neither loaded nor sent.
 - Saves are untrusted: a value that fails its check is dropped, because an error at start would lock the player out for good.

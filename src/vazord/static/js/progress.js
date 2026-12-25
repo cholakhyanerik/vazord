@@ -15,17 +15,29 @@ export class Progress {
     this.maps = maps;
     this.stats = stats;
     this.now = now;
+    this.missions = [];
+    this.totals = {}; // счётчики нынешнего забега
+    this.restore();
+    this.roll();
+  }
+
+  /** Берёт сохранённое: при запуске и когда пришёл прогресс с другого устройства, хотя бы и посреди забега. */
+  restore() {
     this.coins = load('coins', 0);
     this.records = load('records', {}); // карта → { score, metres }
     this.owned = new Set(load('owned', []));
     this.ownedMaps = new Set(load('maps', []));
     this.trained = load('stats', {}); // персонаж → { качество: уровень }
     const bought = load('upgrades', {});
-    this.upgrades = Object.fromEntries(['magnet', 'coffee', 'lavash'].map((key) => [key, Math.min(bought[key] ?? 0, progress.upgradePrices.length)]));
+    this.upgrades = Object.fromEntries(['magnet', 'coffee', 'lavash'].map((key) => [key, Math.min(bought[key] ?? 0, this.rules.upgradePrices.length)]));
     this.gift = { step: 0, last: '', ...load('gift', {}) };
-    this.daily = load('daily', {});
-    this.base = {};
-    this.roll();
+    const day = this.daily?.day, fresh = load('daily', {});
+    // у нас уже новый день, просто он не сохранён, или у того устройства спешат часы
+    if (day && ((fresh.day ?? '') < day || fresh.day > this.today)) return;
+    this.daily = fresh;
+    if (day && day !== fresh.day) this.roll(); // задания и счётчики всегда одного дня
+    // в общих счётчиках нынешний забег уже есть, а в счётчиках нового дня его и не должно быть: дальше считаем только прибавку
+    this.base = Object.fromEntries(this.missions.map(({ id, kind }) => [id, (this.daily.counts[id] ?? 0) - (this.totals[kind] ?? 0)]));
   }
 
   get today() {
@@ -188,15 +200,17 @@ export class Progress {
   startRun() {
     this.roll();
     this.base = { ...this.daily.counts };
+    this.totals = {};
   }
 
   /** Сверяет счётчики забега с заданиями и возвращает то, что выполнено только что. */
   sync(totals, map) {
     const fresh = [];
+    this.totals = totals;
     for (const mission of this.missions) {
       if (mission.map && mission.map !== map.key) continue;
       const { kind, goal, id, perRun } = mission, before = this.base[id] ?? 0, now = totals[kind] ?? 0;
-      this.daily.counts[id] = Math.min(goal, perRun ? Math.max(before, now) : before + now);
+      this.daily.counts[id] = Math.min(goal, Math.max(this.daily.counts[id] ?? 0, perRun ? now : before + now));
       if (this.daily.counts[id] >= goal && !this.daily.done.includes(id)) {
         this.daily.done.push(id);
         this.earn(mission.reward);
