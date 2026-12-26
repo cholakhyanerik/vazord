@@ -6,7 +6,8 @@ paths:
 # Tests
 
 - `test_content.py` content and balance · `test_web.py` server, score checks, builds · `test_hooks.py` the hooks ·
-  `test_repo_rules.py` CLAUDE.md, rules, agents, board, versions · `test_js.py` the browser code: syntax, texts, `tests/js`.
+  `test_repo_rules.py` CLAUDE.md, rules, agents, board, versions · `test_js.py` the browser code: syntax, texts, `tests/js` ·
+  `test_store_card.py` the store card.
 - `tests/js/<module>.test.js` tests a module without graphics on Node's own runner (22.15 or newer), with no packages. pytest runs them;
   alone: `node --test tests/js/store.test.js`. `browser.js` has fake storages, `gameContent()` with the real content, and `open()`: one
   call is one visit, with fresh copies of the modules.

@@ -2,6 +2,14 @@
 
 Choices made without asking ([CLAUDE.md](CLAUDE.md), rule 12). Newest first: what, why, what else was possible.
 
+## D-014 · 2026-12-26 · How the game is presented in the catalogue
+The card is a file in the repository, one block per field of the console, so tests can check it and the owner only pastes. The name is
+one word without a subtitle: it must be the same in the game, and "Vazord: run through Yerevan" would not fit the menu; what kind of
+game it is stands in the short description and the keywords. Categories: "Аркады" and "Казуальные", where similar runners are; not
+"Детские", because the game is not made only for children. The tags are twenty that are true for the game: popular ones such as "без
+скачивания" fit every game there and tell the player nothing. Keywords are Russian and English, the letters people type in that search.
+Other option: write the texts straight into the console. Then nobody notices when they stop matching the game.
+
 ## D-013 · 2026-12-26 · One game for every platform, by the strictest rules
 Yandex Games forbids images of religion and any reference to it (3.4.5), so the Blue Mosque left the Mashtots map, also on our own
 site: two versions of a street would have to be drawn, tested and photographed twice. The model stays in the git history. The rating

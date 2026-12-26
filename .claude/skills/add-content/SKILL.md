@@ -13,7 +13,7 @@ Read `.claude/rules/content.md` and `i18n.md` first. All names and texts are in 
 3. Describe `Move`s for idle, run, jump, slide and fall.
 4. Give a `talent`, a `price`, an `order` in the menu and `upkeep` (how much dearer the upgrades are).
 5. Give `gear` for all four qualities at two levels or more. Ready pieces are in `_gear.py`.
-6. The new key goes into the roster in `tests/test_content.py` and into the README table. No JavaScript is needed.
+6. The new key goes into the roster in `tests/test_content.py`, the README table and `store/yandex.md`. No JavaScript is needed.
 
 ## A place
 1. The buildings must exist in `static/city` (`studio/`, see `studio.md`).
@@ -24,6 +24,7 @@ Read `.claude/rules/content.md` and `i18n.md` first. All names and texts are in 
 1. A `Map` in `maps.py`: places, what is seen ahead, light, price, `coins`, `speed` (1 to 1.2), first level.
 2. A menu picture `static/img/maps/<key>.jpg`, 640×320.
 3. Every picture for its light in `hd` and `sd`: the test names what is missing or unused.
+4. The number of maps and the new name in `store/yandex.md`.
 
 ## Then
 Run the tests, look at it in a real browser on a wide screen and on a phone-sized one, in all three languages. Finish with `finish-task`.

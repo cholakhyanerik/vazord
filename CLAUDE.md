@@ -36,6 +36,7 @@ src/vazord/
                    stage.js camera and light · progress.js + store.js progress and cloud · platform.js · ads.js
   static/city/     finished buildings, trees, cars and skies, made in studio/
 studio/            Blender workshop that draws the city; the game does not need it; its own Python 3.13
+store/             texts of the store card, field by field, ready to paste
 tests/             pytest: content, server and builds, hooks, repository rules
 .claude/           agents/, skills/, hooks/, rules/, settings.json
 ```
@@ -115,7 +116,7 @@ uv run --no-project python .claude/skills/cleanup/cleanup.py   # remove junk
 | `python.md` | `**/*.py`, `pyproject.toml` | style, versions, uv |
 | `content.md` | characters, places, maps, patterns, prices | contracts and limits of the game content |
 | `frontend.md` | `static/js`, CSS, the template | render loop, world bend, design tokens, screens |
-| `platforms.md` | `platform.js`, `ads.js`, `store.js`, `export.py` | Yandex Games, ads, cloud saves |
+| `platforms.md` | `platform.js`, `ads.js`, `store.js`, `export.py`, `store/**` | Yandex Games, ads, cloud saves, store card |
 | `server.md` | `app.py`, `scores.py` | API, validation, database |
 | `i18n.md` | `texts.py` and every file with names | three languages, typography |
 | `studio.md` | `studio/**` | Blender, light, file formats |

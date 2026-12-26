@@ -44,14 +44,6 @@ _Nothing in progress._
 - [ ] signing in to an account in the middle of the game keeps both the progress of the guest and of the account
 - [ ] an open tab sees what was earned in another browser: the documentation does not say whether `getData()` keeps a copy
 
-### VZ-10 · Texts of the Yandex Games card
-`docs` · `P1` · `S` · YANDEX · depends on: —
-- [ ] for every language: name (up to 50 characters, unique in the catalogue), description and "How to play" (100 to 1000 each), short
-      description (up to 70), text for search engines (50 to 160)
-- [ ] platforms, orientation, age rating 6+ (D-013), up to two categories, languages, up to 20 tags, keywords (lower case, up to 100
-      characters in all)
-- [ ] the name is the same as `title` in `texts.py`, in every field; no other brand is mentioned; no text is repeated in two fields
-
 ### VZ-11 · Icon for the store card
 `ux` · `P1` · `S` · YANDEX · depends on: —
 - [ ] original art (a screenshot is not accepted) 512×512 PNG; readable at the smallest size
@@ -78,7 +70,8 @@ _Nothing in progress._
 - [ ] real running takes at least 70% of its time
 
 ### VZ-47 · Fill in the store card
-`ops` · `P1` · `XS` · YANDEX · `owner` (sign-in) · depends on: VZ-10, VZ-11, VZ-12, VZ-13, VZ-15, VZ-46
+`ops` · `P1` · `XS` · YANDEX · `owner` (sign-in) · depends on: VZ-11, VZ-12, VZ-13, VZ-15, VZ-46
+- [ ] the texts are pasted from [store/yandex.md](store/yandex.md), and the console accepts the name as unique in all three languages
 - [ ] every required field is filled in; the question about AI is answered truthfully; "publish by myself after moderation" is ticked
 
 ### VZ-48 · Shop signs without wine

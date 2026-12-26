@@ -2,6 +2,18 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/).
 
+## [0.1.8] - 2026-12-26
+
+### Added
+- Texts of the page on Yandex Games in Armenian, Russian and English, with tags, keywords and the note for the moderators:
+  [store/yandex.md](store/yandex.md) (VZ-10).
+- Tests of these texts: length, repeats, refused words, the numbers of maps and characters, and their names.
+
+### Fixed
+- The talents of Tsiran and Crema are written in correct Armenian («30 %-ով ավելի երկար»).
+- On the lowest phones held sideways the word «Նպատակներ» no longer sticks out of its button.
+- The README called two characters by their Russian names; in English they are Crema and Whiskers.
+
 ## [0.1.7] - 2026-12-26
 
 The game was checked point by point against the requirements of Yandex Games (VZ-9).

@@ -4,6 +4,7 @@ paths:
   - "src/vazord/static/js/ads.js"
   - "src/vazord/static/js/store.js"
   - "src/vazord/export.py"
+  - "store/**"
 ---
 
 # Platforms, ads and saves
@@ -54,6 +55,15 @@ Address: `https://yandex.ru/dev/games/doc/ru/concepts/requirements.md`. Read it 
 - `synced` means that a real cloud has been read (`hasCloud`). The site, or an SDK that did not answer, never sets it.
 - `localStorage` may be blocked or full (a game inside another page, a private window), so `load()` prefers `memory`.
 - Language, sound and name are settings of the device and do not go to the cloud.
+
+## Store card (`store/yandex.md`)
+- One block per field of the console; `test_store_card.py` checks the length, repeats, words that are refused, the numbers of
+  characters and maps, and the names of characters and places. A new character or map changes the card too.
+- The game on Yandex Games has no leaderboard, and the platform may show ads of its own: the card promises nothing about either.
+- Tags come from the platform's own list (`https://yandex.ru/games/tags`, some with a no-break space). Runners there use the
+  categories "Аркады" and "Казуальные".
+- Whether a name is taken: compare it on this computer with the slugs in `https://yandex.ru/games/sitemaps/sitemap.apps.index.xml`,
+  so the name of the game is not sent anywhere. The list is not complete; the console has the last word.
 
 ## Names
 - The game is Vazord, «Վազորդ», «Вазорд», the same everywhere. Never mention Subway Surfers or any other brand in names,

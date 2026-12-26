@@ -60,7 +60,11 @@ CHARACTER = Character(
         "en": "Came down from the hills to see the city.",
     },
     talent=Talent(
-        text={"ru": "Подкат в полтора раза длиннее", "hy": "Սահում է մեկուկես անգամ երկար", "en": "Slides 50% longer"},
+        text={
+            "ru": "Подкат в полтора раза длиннее",
+            "hy": "Սահում է մեկուկես անգամ ավելի երկար",
+            "en": "Slides 50% longer",
+        },
         slide=1.5,
     ),
     bones=(segment(0), HEAD, *(segment(i) for i in range(1, COUNT))),

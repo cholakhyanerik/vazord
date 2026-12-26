@@ -8,7 +8,7 @@ A 3D endless runner through Yerevan that plays in the browser, on a computer and
 - Three characters with their own talents; every upgrade is visible on them.
 - Armenian, Russian and English.
 
-> Status: **0.1.7**. The game works; the release on Yandex Games and on vazord.com is being prepared. See [TASKS.md](TASKS.md).
+> Status: **0.1.8**. The game works; the release on Yandex Games and on vazord.com is being prepared. See [TASKS.md](TASKS.md).
 
 ## Start
 
@@ -66,8 +66,8 @@ uv run vazord
 | Who | Price | Talent |
 | --- | --- | --- |
 | Tsiran, a cat | free | the magnet lasts 30 % longer |
-| Penka, a coffee machine | 600 ֏ | coffee lasts 50 % longer |
-| Usach, a cockroach | 1500 ֏ | the first hit of a run does not count |
+| Crema, a coffee machine | 600 ֏ | coffee lasts 50 % longer |
+| Whiskers, a cockroach | 1500 ֏ | the first hit of a run does not count |
 
 Each character has ten levels of every quality. New gear appears at levels three and seven.
 
@@ -112,6 +112,7 @@ Do not show the ordinary build to people: it has the placeholder.
 | `src/vazord/static/js/` | graphics, physics, sound and controls in the browser |
 | `src/vazord/static/city/` | finished buildings, trees, cars and skies |
 | `studio/` | the workshop that draws them; the game does not need it |
+| `store/` | texts for the page of the game on Yandex Games, field by field |
 
 - Progress is kept in the player's browser, and on Yandex Games also in the cloud.
 - The leaderboard is in `data/vazord.db`; `VAZORD_DB` sets another path.

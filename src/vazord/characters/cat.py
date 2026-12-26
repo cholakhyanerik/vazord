@@ -89,7 +89,7 @@ CHARACTER = Character(
     talent=Talent(
         text={
             "ru": "Магнит действует на 30 % дольше",
-            "hy": "Մագնիսը գործում է 30 %-ով երկար",
+            "hy": "Մագնիսը գործում է 30 %-ով ավելի երկար",
             "en": "Magnet lasts 30% longer",
         },
         bonus_time={"magnet": 1.3},

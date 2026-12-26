@@ -275,4 +275,11 @@ h1 { margin-top: 1.5vh; font: 900 clamp(58px, 17vw, 124px)/1.05 var(--title); co
   .stat small { font-size: 11.5px; }
   .stat { overflow-wrap: anywhere; }
 }
+/* 568×320: талант по-армянски занимает две строки */
+@media (orientation: landscape) and (max-height: 340px) {
+  #menu .sheet { gap: 5px; padding-block: 6px; }
+  .go { min-height: 44px; }
+  .tiles { gap: 5px; }
+  .tiles button { font-size: 11px; }
+}
 @media (prefers-reduced-motion: reduce) { #toast, .go { transition: none; } }

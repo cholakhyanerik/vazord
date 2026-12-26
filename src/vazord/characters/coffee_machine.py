@@ -119,7 +119,7 @@ CHARACTER = Character(
     talent=Talent(
         text={
             "ru": "Кофе действует на 50 % дольше",
-            "hy": "Սուրճը գործում է 50 %-ով երկար",
+            "hy": "Սուրճը գործում է 50 %-ով ավելի երկար",
             "en": "Coffee lasts 50% longer",
         },
         bonus_time={"coffee": 1.5},
