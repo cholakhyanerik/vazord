@@ -1,6 +1,6 @@
 """Все материалы города по именам."""
 
-from stage import dirt, Nodes, paint, rgb, stone, tuff, wall_space, window
+from stage import Nodes, paint, rgb, stone, tuff, window
 
 
 def asphalt(name="asphalt"):
@@ -60,28 +60,6 @@ def tiles_roof(name="tiles"):
     return n.finish(brick.outputs[0], 0.8, n.math("SUBTRACT", 1.0, brick.outputs[1]), 0.03, mean=rgb("#b56c45"))
 
 
-def faience(name, colors, scale=1.0, rough=0.25):
-    """Изразцы: узор из трёх цветов."""
-    n = Nodes(name)
-    wall, z = wall_space(n)
-    v = n("ShaderNodeVectorMath", {"operation": "SCALE"}, **{"0": wall}, Scale=3.2 * scale).outputs[0]
-    p = n("ShaderNodeSeparateXYZ", Vector=v)
-    fx, fy = (n.math("ABSOLUTE", n.math("SUBTRACT", n.math("FRACT", p.outputs[i]), 0.5)) for i in (0, 1))
-    star = n.math("ADD", fx, fy)
-    cross = n.math("MINIMUM", fx, fy)
-    base = n.mix(n.math("LESS_THAN", star, 0.3), rgb(colors[0]), rgb(colors[1]))
-    base = n.mix(n.math("LESS_THAN", star, 0.14), base, rgb(colors[2]))
-    base = n.mix(n.math("LESS_THAN", cross, 0.03), base, rgb(colors[2]))
-    return n.finish(dirt(n, base, z, 0.25), rough, mean=rgb(colors[0]))
-
-
-def brickwork(name="brick"):
-    n = Nodes(name)
-    wall, z = wall_space(n)
-    brick = n("ShaderNodeTexBrick", {"offset": 0.5}, Vector=wall, Color1=rgb("#b98a62"), Color2=rgb("#9a6a48"), Mortar=rgb("#8d7f6c"), Scale=1.0, Mortar_Size=0.007, Brick_Width=0.25, Row_Height=0.075)
-    return n.finish(dirt(n, brick.outputs[0], z, 0.5), 0.9, n.math("SUBTRACT", 1.0, brick.outputs[1]), 0.006, mean=rgb("#a97a55"))
-
-
 def turf(name="lawn"):
     n = Nodes(name)
     p = n("ShaderNodeNewGeometry").outputs["Position"]
@@ -97,7 +75,7 @@ def pond(name="pond"):
 
 def materials():
     return {
-        "tiles": tiles_roof(), "brick": brickwork(), "lawn": turf(), "pond": pond(),
+        "tiles": tiles_roof(), "lawn": turf(), "pond": pond(),
         "tuff_square": tuff("tuff_square", "#dcaa8e", "#c08a72", "#cf9d84", block=(0.9, 0.45), joint=0.005, wear=0.4),
         "tuff_square_rustic": tuff("tuff_square_rustic", "#c9957c", "#a87460", "#b98872", block=(1.2, 0.6), joint=0.014, wear=0.45),
         "tuff_square_dark": tuff("tuff_square_dark", "#a87460", "#8a5c4c", "#96695a", block=(0.9, 0.45), wear=0.5),
@@ -113,9 +91,6 @@ def materials():
         "basalt_light": stone("basalt_light", "#b3aea4", wear=0.5), "basalt_dark": stone("basalt_dark", "#55524e", wear=0.6),
         "roof_dark": paint("roof_dark", "#3f4244", 0.5, 0.3, 0.4),
         "door_red": paint("door_red", "#6b2a1e", 0.4, wear=0.3),
-        "tile_blue": faience("tile_blue", ("#1f6f9c", "#e2dcc4", "#d8a52c")), "tile_band": faience("tile_band", ("#1b4f8a", "#d8a52c", "#e9e4d2"), 0.8),
-        "tile_yellow": faience("tile_yellow", ("#d2a02a", "#1f6f9c", "#efe8d0"), 1.4), "tile_turquoise": faience("tile_turquoise", ("#2b9a9c", "#1f7f92", "#c9dccb"), 1.3),
-        "minaret": faience("minaret", ("#b98a62", "#2b8f9c", "#1b4f8a"), 0.9, 0.5),
         "clock": paint("clock", "#173a78", 0.25), "gilt": paint("gilt", "#e3c98a", 0.3, 0.3),
         "spray": paint("spray", "#eef4f6", 0.2),
         "flag_red": paint("flag_red", "#b3101c", 0.8), "flag_blue": paint("flag_blue", "#12308c", 0.8), "flag_orange": paint("flag_orange", "#e08a10", 0.8),

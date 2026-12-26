@@ -8,11 +8,12 @@ const late = (ms, what) => wait(ms).then(() => { throw new Error(`${what}: не�
 class Web {
   language = null; // язык выбирает браузер
   sdk = null;
-  hasCloud = false; // у кого true, у того есть readCloud и writeCloud
+  hasCloud = false; // у кого true, у того есть readCloud, writeCloud и onAccount
   ready() {}
   play() {}
   rest() {}
   onHold() {}
+  onAccount() {}
 }
 
 /** Яндекс Игры. Документация: https://yandex.ru/dev/games/doc/ru/sdk/sdk-about */
@@ -54,6 +55,13 @@ class Yandex extends Web {
       // после паузы площадка сама отмечает начало игры, а у нас мог открыться экран паузы
       if (!this.playing) this.sdk.features?.GameplayAPI?.stop();
     });
+  }
+
+  /** Игрок вошёл в аккаунт и выбирает, какой прогресс оставить (true), и выбрал (false). Облако после этого другое. */
+  onAccount(choosing) {
+    const { ACCOUNT_SELECTION_DIALOG_OPENED: opened, ACCOUNT_SELECTION_DIALOG_CLOSED: closed } = this.sdk.EVENTS ?? {};
+    if (opened) this.sdk.on(opened, () => choosing(true));
+    if (closed) this.sdk.on(closed, () => choosing(false));
   }
 
   async readCloud() {

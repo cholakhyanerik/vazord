@@ -15,6 +15,19 @@ paths:
   before the game, sound and game stop on `game_api_pause`. `export_yandex()` and `test_web.py` check the build.
 - The licence for Yandex Games is not exclusive (clause 1.1, confirmed by support): the same game may be on our site and elsewhere.
 - `LoadingAPI.ready()` is called once, when the menu can be used. `GameplayAPI.start/stop` surround real running only.
+- Signing in opens a dialog where the player picks a progress, and the cloud becomes another one. `onAccount` tells `store.js`:
+  silent while the dialog is open, then read again before the first write.
+
+## Requirements of Yandex Games (the page of 27 October 2026, read on 2026-12-26)
+Address: `https://yandex.ru/dev/games/doc/ru/concepts/requirements.md`. Read it again when its date changes. What is easy to break:
+- 1.6.2.2: on a computer the long side of the field is at most twice the short one (the media query in `style.css`).
+- 1.9: progress survives a reload at any moment. A run left on the way is banked on `pagehide`.
+- 1.10: nothing is cut or covered in a 16:9 window of any size, also with either side 20% shorter, and on a phone held either way; the page itself never scrolls.
+- 2.7, 3.4: no religion, politics, alcohol or tobacco, also on signs and in pictures (`content.md`).
+- 2.14: the language comes from the SDK at start. Turkmen gets Russian on purpose, though the documentation suggests English.
+- 4.5.1: an ad button says that it is an ad and what it gives.
+- 5.1.3, 8.2.3: the name is `title` in `texts.py`, one per language, never two on one screen, the same as in the card.
+- 1.20.3 names iOS 9 and Android 5; three.js needs WebGL 2 (iOS 15). An older browser cannot run any such game.
 
 ## Ads
 - Only for a reward and only after the player's tap. None between runs. The reward is named first and is never random.
@@ -35,6 +48,8 @@ paths:
 - The purse is one account per device (`purse`: earned, spent); `coins` is their sum. Change drams only with `save('coins', n)`: it writes
   the difference to the account of this device. The numbers of an account never go down. What `merge()` itself writes goes to `shared`.
 - The name of the account is random and lives in the browser. It goes only into the player's own cloud save.
+- A browser that stores nothing uses the account `guest`, which other such browsers of the player use too. `joinGuest()` adds what the
+  tab earned before the first answer; after signing in, the account's number wins, or each sign-in would add the same drams again.
 - `savedAt` moves only when a value has changed (the menu saves the character at every start, and that is not playing) and never back.
 - `synced` means that a real cloud has been read (`hasCloud`). The site, or an SDK that did not answer, never sets it.
 - `localStorage` may be blocked or full (a game inside another page, a private window), so `load()` prefers `memory`.

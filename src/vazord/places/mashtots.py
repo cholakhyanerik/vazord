@@ -1,4 +1,4 @@
-"""Проспект Маштоца: платаны, бурый туф, Голубая мечеть и крытый рынок."""
+"""Проспект Маштоца: платаны, бурый туф и крытый рынок."""
 
 from . import Block, Landmark, Place, Prop
 
@@ -13,10 +13,7 @@ PLACE = Place(
         Block("mash_c", 1, 20.4),
         Block("mash_d", 1, 16.0),
     ),
-    landmarks=(
-        Landmark(-1, 0.22, "mosque", 30.0),
-        Landmark(1, 0.5, "market", 36.0, setback=3.0),
-    ),
+    landmarks=(Landmark(1, 0.5, "market", 36.0, setback=3.0),),
     left=(
         Prop("plane1", 1.4, tree=True),
         Prop("lantern", 0.5),

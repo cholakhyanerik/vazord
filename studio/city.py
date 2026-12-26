@@ -57,7 +57,6 @@ THINGS |= {
     "gallery": (1, lambda: landmarks.gallery(1), dict(width=42.0, wall=11.3 + 14.0, around=False, extra=lambda: open_ground(25.3))),
     "opera": (-1, lambda: landmarks.opera(near=-1), dict(width=52.0, wall=11.3 + 12.0, around=False, extra=lambda: open_ground(23.3))),
     "cascade": (1, lambda: landmarks.cascade_tiers(), dict(width=37.0, wall=11.3 + 9.0, around=False, extra=lambda: open_ground(20.3))),
-    "mosque": (-1, lambda: landmarks.mosque(-1), dict(width=30.0)),
     "market": (1, lambda: landmarks.market(1), dict(width=36.0, wall=11.3 + 3.0)),
 }
 

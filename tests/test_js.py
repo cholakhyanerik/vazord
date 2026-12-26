@@ -47,5 +47,5 @@ def test_page_uses_known_texts():
 
 
 def test_labels_for_screen_readers_are_translated():
-    """Постоянная подпись не меняется вместе с языком: годится только имя игры."""
-    assert set(re.findall(r'aria-label="([^"]*)"', PAGE)) == {"Vazord"}
+    """Постоянная подпись не меняется вместе с языком: все берутся из texts.py, и имя игры тоже."""
+    assert re.findall(r'aria-label="([^"]*)"', PAGE) == []

@@ -19,7 +19,7 @@ beforeEach(() => {
 /** Игра с этим сохранением: в браузере и, если есть, в облаке. */
 async function start(browser, cloud) {
   const { connectCloud, Progress } = await open(storage(browser), 'store.js', 'progress.js');
-  await connectCloud({ hasCloud: cloud !== undefined, readCloud: async () => structuredClone(cloud), writeCloud() {} });
+  await connectCloud({ hasCloud: cloud !== undefined, readCloud: async () => structuredClone(cloud), writeCloud() {}, onAccount() {} });
   return new Progress(content);
 }
 
@@ -91,7 +91,7 @@ describe('прогресс с другого устройства посреди
     cloud = null;
     phone = storage();
     store = await open(phone, 'store.js', 'progress.js');
-    await store.connectCloud({ hasCloud: true, readCloud: async () => structuredClone(cloud), writeCloud(data) { cloud = structuredClone(data); } });
+    await store.connectCloud({ hasCloud: true, readCloud: async () => structuredClone(cloud), writeCloud(data) { cloud = structuredClone(data); }, onAccount() {} });
     progress = new store.Progress(content);
     store.onNews(() => progress.restore());
   });

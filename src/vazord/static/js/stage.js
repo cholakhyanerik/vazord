@@ -94,7 +94,7 @@ export class Stage {
   }
 
   resize() {
-    const width = innerWidth, height = innerHeight;
+    const { clientWidth: width, clientHeight: height } = this.renderer.domElement; // на очень широком экране поле уже окна
     const ratio = Math.min(devicePixelRatio || 1, [2, 1.5, 1.2, 1][this.quality]);
     this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(width, height, false);

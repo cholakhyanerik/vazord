@@ -422,51 +422,6 @@ def cascade_tiers(tiers=6, wide=30.0, rise=5.2, back=6.4, shrink=0.9):
 
 
 # ---------- проспект Маштоца ----------
-def mosque(near=-1):
-    """Портал Голубой мечети: кирпич, изразцы, бирюзовый купол и минарет."""
-    b = Build()
-    half = 15.0
-    for side in (-1, 1):
-        a, c = sorted((side * 4.6, side * half))
-        bay = (c - a) / 3
-        holes = [(a + bay * i + 0.6, a + bay * (i + 1) - 0.6, 0.6, 4.4, True) for i in range(3)]
-        wall(b, a, c, 0, 5.6, "brick", holes, depth=0.7, reveal="brick", arch_steps=10)
-        for hole in holes:
-            surround(b, hole, "tile_blue", 0.18, 0.04, key=False, sill=False, steps=10)
-            glazing(b, hole, 0.6, "frame", "glass", 3, 0.6, 0.06, 10)
-        b.box(a, c, -0.06, 0.02, 4.75, 5.35, "tile_band", "b")
-        ledge(b, a, c, 5.6, [(0.05, 0), (0.18, 0.15), (0.18, 0.3)], "brick")
-    # портал
-    hole = (-2.7, 2.7, 0.0, 8.4, True)
-    part = Build()
-    wall(part, -4.6, 4.6, 0, 11.2, "brick", [hole], depth=1.8, reveal="tile_band", arch_steps=18)
-    surround(part, hole, "tile_yellow", 0.22, 0.08, key=False, sill=False, steps=18)
-    bar(part, [(-3.2, 0.2), (-3.2, 9.1), (3.2, 9.1), (3.2, 0.2)][::1], 0.9, -0.05, 0, "tile_band")
-    part.face([(-2.7, 1.8, 0), (2.7, 1.8, 0), (2.7, 1.8, 8.4), (-2.7, 1.8, 8.4)], "tile_blue")
-    part.box(-1.2, 1.2, 1.7, 1.8, 0, 3.2, "door_red", "b")
-    ledge(part, -4.6, 4.6, 11.2, [(0.05, 0), (0.25, 0.2), (0.25, 0.5)], "brick")
-    b.add(part, (0, -0.8, 0))
-    for x in (-4.6, 4.6):
-        q = [(x, 5, 0), (x, -0.8, 0), (x, -0.8, 11.6), (x, 5, 11.6)]
-        b.face(q if x < 0 else q[::-1], "brick")
-    dome = Build()
-    dome.soft = True
-    r, z = 5.2, 9.0
-    dome.lathe(0, 16, [(r * 0.98, z - 3.4), (r * 0.98, z)], "tile_blue", 32)
-    dome.lathe(0, 16, [(r * 1.0, z), (r * 1.06, z + 1.4), (r * 1.0, z + 3.0), (r * 0.8, z + 4.9), (r * 0.48, z + 6.4), (r * 0.16, z + 7.4), (0.06, z + 8.0), (0.06, z + 9.4), (0, z + 9.5)], "tile_turquoise", 36)
-    b.add(dome)
-    m = Build()
-    mx = -9.4 if near < 0 else 9.4
-    m.lathe(mx, 7.0, [(1.35, 0), (1.25, 13), (1.7, 13.8), (1.75, 14.6)], "minaret", 18)
-    m.lathe(mx, 7.0, [(1.05, 14.6), (1.0, 17.2), (1.25, 17.4), (0.95, 18.6), (0.35, 19.8), (0.05, 20.4), (0, 21.4)], "tile_turquoise", 18)
-    b.add(m)
-    b.soft = True
-    side = -half if near < 0 else half
-    quad = [(side, 12, 0), (side, 0, 0), (side, 0, 5.8), (side, 12, 5.8)]
-    b.face(quad if near < 0 else quad[::-1], "brick")
-    return b
-
-
 def market(near=1):
     """Крытый рынок: огромная арка с каменным кружевом."""
     b = Build()

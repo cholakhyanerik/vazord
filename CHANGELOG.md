@@ -2,6 +2,25 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [SemVer](https://semver.org/).
 
+## [0.1.7] - 2026-12-26
+
+The game was checked point by point against the requirements of Yandex Games (VZ-9).
+
+### Changed
+- The title of the game is written in the player's language: Վազորդ, Вазорд or Vazord.
+- Mashtots Avenue is without the Blue Mosque: the platform allows no religious buildings. The map has a new picture with the
+  covered market.
+- On a very wide or very narrow window of a computer the game keeps its shape and leaves coloured margins.
+- Buttons and labels are readable as soon as the page opens, before the street has loaded.
+
+### Fixed
+- Drams, the record and the goals of a run are no longer lost when the page is reloaded or closed on the way.
+- Signing in to a Yandex account in the middle of the game could overwrite the progress saved in that account. Now it is read
+  first and both are joined.
+- The menu and the garage fit into low windows and the smallest phones, also in Armenian; before, the lower buttons were cut.
+- In a browser that stores nothing, drams earned before the cloud answered are added to the purse instead of being lost.
+- A long press on a picture no longer opens the menu of the browser on an iPhone, and pictures cannot be dragged with the mouse.
+
 ## [0.1.6] - 2026-12-25
 
 ### Added

@@ -108,9 +108,9 @@ def all_maps() -> tuple[Map, ...]:
             key="mashtots",
             name=texts("Проспект Маштоца", "Մաշտոցի պողոտա", "Mashtots Avenue"),
             about=texts(
-                "Платаны, Голубая мечеть и Матенадаран на холме. Машин больше",
-                "Սոսիներ, Կապույտ մզկիթ և Մատենադարանը բլրին։ Ավելի շատ մեքենաներ",
-                "Plane trees, the Blue Mosque and Matenadaran on the hill. Busier traffic",
+                "Платаны, крытый рынок и Матенадаран на холме. Машин больше",
+                "Սոսիներ, Փակ շուկան և Մատենադարանը բլրին։ Ավելի շատ մեքենաներ",
+                "Plane trees, the covered market and Matenadaran on the hill. Busier traffic",
             ),
             places=("mashtots",),
             view="matenadaran",

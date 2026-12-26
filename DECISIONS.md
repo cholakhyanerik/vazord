@@ -2,6 +2,14 @@
 
 Choices made without asking ([CLAUDE.md](CLAUDE.md), rule 12). Newest first: what, why, what else was possible.
 
+## D-013 · 2026-12-26 · One game for every platform, by the strictest rules
+Yandex Games forbids images of religion and any reference to it (3.4.5), so the Blue Mosque left the Mashtots map, also on our own
+site: two versions of a street would have to be drawn, tested and photographed twice. The model stays in the git history. The rating
+will be 6+: a cat among cars without harm fits it, but alcohol may not even be mentioned there, so the wine shop signs change before
+the game is sent (VZ-48). Other option: 12+, where such a sign is allowed; it would close the game to its youngest players.
+The title is written in the player's language only. It used to be Armenian with Latin below, but the name must be the same in the
+game and in the card of each language (5.1.3). Other option: one Latin name everywhere; players search in their own letters.
+
 ## D-012 · 2026-12-25 · The store card before the remaining tests
 The queue for moderation can take weeks for a new developer, and a draft can be tested with the real SDK at once. So the draft, its
 texts, pictures and video come before VZ-3 to VZ-5; those tests are still done before the game is sent (VZ-19). Other option: all

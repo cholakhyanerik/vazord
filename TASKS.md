@@ -9,7 +9,7 @@ The board of **Vazord**, kept like Jira or Trello and updated in every session (
 - `owner`: the last step needs the owner in person (their account, a payment, a contract). Everything else is prepared.
 - Bugs are not filed: they are fixed in the session that finds them (rule 6).
 
-**Next free ID:** VZ-48
+**Next free ID:** VZ-50
 
 ## Milestone 1.0: Vazord is out
 
@@ -39,23 +39,23 @@ _Nothing in progress._
 
 ### VZ-16 · Test the draft with the debug panel
 `test` · `P1` · `S` · YANDEX · depends on: VZ-15
+- [ ] opened with `debug-mode=16` in the address: `IT` (loader), Game Ready and 文 (language) are green
 - [ ] language (ru, hy, en), pause and silence on request, all three ad places, progress after a reload
+- [ ] signing in to an account in the middle of the game keeps both the progress of the guest and of the account
 - [ ] an open tab sees what was earned in another browser: the documentation does not say whether `getData()` keeps a copy
-
-### VZ-9 · Check the archive against today's Yandex Games requirements
-`research` · `P1` · `XS` · YANDEX · depends on: —
-- [ ] the current requirements page is read point by point; gaps are fixed or become cards; `platforms.md` has the result
 
 ### VZ-10 · Texts of the Yandex Games card
 `docs` · `P1` · `S` · YANDEX · depends on: —
 - [ ] for every language: name (up to 50 characters, unique in the catalogue), description and "How to play" (100 to 1000 each), short
       description (up to 70), text for search engines (50 to 160)
-- [ ] platforms, orientation, age rating, up to two categories, languages, up to 20 tags
-- [ ] the name is the same as in the game; no other brand is mentioned
+- [ ] platforms, orientation, age rating 6+ (D-013), up to two categories, languages, up to 20 tags, keywords (lower case, up to 100
+      characters in all)
+- [ ] the name is the same as `title` in `texts.py`, in every field; no other brand is mentioned; no text is repeated in two fields
 
 ### VZ-11 · Icon for the store card
 `ux` · `P1` · `S` · YANDEX · depends on: —
 - [ ] original art (a screenshot is not accepted) 512×512 PNG; readable at the smallest size
+- [ ] no frame, no rounded corners; a name on it, if any, is in the language of the card and complete
 
 ### VZ-12 · Cover for the store card
 `ux` · `P1` · `S` · YANDEX · depends on: VZ-11
@@ -70,14 +70,21 @@ _Nothing in progress._
 `chore` · `P1` · `S` · YANDEX · depends on: VZ-6
 - [ ] one command makes desktop (16:9) and phone (9:16) screenshots of every map in hy, ru and en; 1280 to 2560 px on the long side, at
       least two of each kind for the card
+- [ ] real running fills at least 70% of every picture, in the language of the card
 
 ### VZ-46 · Video of the game for the store card
 `ux` · `P1` · `S` · YANDEX · depends on: VZ-13
 - [ ] required by the console: MP4, 16:9, at least 400 px high, up to 28 seconds and 100 MB; made by a script from a real run
+- [ ] real running takes at least 70% of its time
 
 ### VZ-47 · Fill in the store card
-`ops` · `P1` · `XS` · YANDEX · `owner` (sign-in) · depends on: VZ-9, VZ-10, VZ-11, VZ-12, VZ-13, VZ-15, VZ-46
+`ops` · `P1` · `XS` · YANDEX · `owner` (sign-in) · depends on: VZ-10, VZ-11, VZ-12, VZ-13, VZ-15, VZ-46
 - [ ] every required field is filled in; the question about AI is answered truthfully; "publish by myself after moderation" is ticked
+
+### VZ-48 · Shop signs without wine
+`chore` · `P1` · `S` · YANDEX · depends on: —
+- [ ] «ԳԻՆԻ» and «ԳԻՆԵՏՈՒՆ» in `studio/city.py` become shops without alcohol: a 6+ game may not mention it (2.7)
+- [ ] baked again for day, dusk and night, as far as the maps need them: `tuff_b`, `tuff_d`, `mash_b`, `mash_d`, `north_b`, `north_c`
 
 ### VZ-3 · Test purchases and upgrades
 `test` · `P1` · `XS` · QA · depends on: —
@@ -118,7 +125,7 @@ _Nothing in progress._
 - [ ] it is checked on yandex.ru and on yandex.com: the documentation describes separate ads for each
 
 ### VZ-19 · Send to moderation and publish
-`ops` · `P1` · `XS` · YANDEX · depends on: VZ-3, VZ-4, VZ-5, VZ-16, VZ-17, VZ-18, VZ-47
+`ops` · `P1` · `XS` · YANDEX · depends on: VZ-3, VZ-4, VZ-5, VZ-16, VZ-17, VZ-18, VZ-47, VZ-48
 - [ ] the game is public; remarks of the moderators are fixed (the queue for a new developer can take several weeks)
 - [ ] sent only when nothing is left to fix: after a refusal the next try waits 24 hours, then 2, 4, 8 and 16 days
 - [ ] new games are accepted in a limited number a day (December 2026): if the button is closed, try again on another day
@@ -212,6 +219,10 @@ _Nothing in progress._
 ### VZ-38 · Fourth character: the snake
 `feature` · `P3` · `S` · GROWTH · depends on: VZ-6
 - [ ] `_snake.py` becomes `snake.py` with gear for all four qualities; seen running in the browser
+
+### VZ-49 · A second landmark on Mashtots Avenue
+`feature` · `P3` · `S` · GROWTH · depends on: VZ-48
+- [ ] a building people know, such as the Nairi cinema, stands on the left side, where only houses are now (D-013)
 
 ### VZ-43 · Refund a purchase made twice
 `feature` · `P3` · `S` · QA · depends on: —

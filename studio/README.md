@@ -24,10 +24,10 @@ uv run finish.py night tuff_a  # and the night one: windows, shops and lamps lig
 | --- | --- |
 | `city.py` | the list of everything that is calculated: name, side of the street, picture size |
 | `house.py` | parts of facades: arches, windows, balconies, cornices, shop windows, the tuff house |
-| `landmarks.py` | the Opera, Cascade, Government House, Gallery, mosque, market, Matenadaran, Northern Avenue |
+| `landmarks.py` | the Opera, Cascade, Government House, Gallery, market, Matenadaran, Northern Avenue |
 | `things.py`, `cars.py` | obstacles, lamps, cafés, cars |
 | `trees.py` | trees: `uv run trees.py` |
-| `palette.py`, `stage.py` | materials (tuff, basalt, roof tiles, glazed tiles) and the sun |
+| `palette.py`, `stage.py` | materials (tuff, basalt, roof tiles) and the sun |
 | `bake.py`, `finish.py` | calculating the light and putting the pictures together |
 | `views.py` | what is seen at the end of the street |
 | `sky.c`, `sky.py` | sky and Ararat: `gcc -O3 -ffast-math -fopenmp sky.c -o /tmp/skybin -lm`, then `uv run sky.py day` |

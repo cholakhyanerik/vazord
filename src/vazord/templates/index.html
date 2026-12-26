@@ -19,7 +19,7 @@
 {% endif %}
 </head>
 <body data-screen="menu">
-<canvas id="view" aria-label="Vazord"></canvas>
+<canvas id="view" data-label="title"></canvas>
 
 <div id="hud">
   <div class="score"><output id="score">0</output><span id="twice" hidden>×2</span></div>
@@ -35,8 +35,7 @@
     <button id="sound" class="round" data-label="sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4.5v15L7 15H3z" fill="currentColor"/><path class="waves" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.2a8.2 8.2 0 0 1 0 11.600" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="cross" d="m16 9.500 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <p class="purse" id="purse"><svg class="dram" aria-hidden="true"><use href="#i-dram"/></svg><output id="wallet">0</output></p>
   </header>
-  <h1 lang="hy">Վազորդ</h1>
-  <p class="latin" aria-hidden="true">Vazord</p>
+  <h1 data-t="title"></h1>
   <section class="sheet">
     <div class="hero">
       <button class="round" id="before" data-label="previous"><svg aria-hidden="true"><use href="#i-left"/></svg></button>

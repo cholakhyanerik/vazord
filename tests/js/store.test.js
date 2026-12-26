@@ -21,11 +21,17 @@ function at(now) {
 class Cloud {
   writes = 0;
   reads = 0;
+  dialog = {}; // что игра делает, когда игрок вошёл в аккаунт и выбирает прогресс
+  account = null; // облако аккаунта, в который вошли
   constructor(data = null) { this.data = data; }
 
   async init() {
     if (this.silent) throw new Error('SDK не ответил');
-    return { getPlayer: async () => this };
+    return {
+      EVENTS: { ACCOUNT_SELECTION_DIALOG_OPENED: 'opened', ACCOUNT_SELECTION_DIALOG_CLOSED: 'closed' },
+      on: (name, listener) => { this.dialog[name] = listener; },
+      getPlayer: async () => this.account ?? this,
+    };
   }
 
   async getData() {
@@ -325,6 +331,21 @@ describe('кошелёк на нескольких устройствах', () =
     assert.equal(Object.keys(cloud.data.purse).length, 1);
   });
 
+  test('закрытое хранилище и опоздавшее облако: наигранное до ответа прибавляется', async () => {
+    const cloud = new Cloud();
+    await earn(await visit(closed, cloud), 5000);
+    cloud.broken = true;
+    const store = await visit(closed, cloud);
+    earn(store, 40);
+    cloud.broken = false;
+    earn(store, -10);
+    mock.timers.tick(MINUTE);
+    await settled();
+    assert.equal(store.load('coins'), 5030);
+    await earn(store, 1);
+    assert.equal(cloud.data.coins, 5031);
+  });
+
   test('у устройства один счёт, сколько бы раз ни открывали игру', async () => {
     const cloud = new Cloud(), phone = storage();
     for (let i = 0; i < 5; i++) earn(await visit(phone, cloud), 10);
@@ -389,6 +410,77 @@ describe('кошелёк на нескольких устройствах', () =
     await visit(phone, cloud);
     mock.timers.tick(5000);
     assert.equal((await visit(laptop, cloud)).load('coins'), 5030);
+  });
+});
+
+describe('игрок вошёл в аккаунт посреди игры', () => {
+  const inAccount = () => new Cloud({ synced: true, savedAt: 1, coins: 5000, purse: { 'd-a': { earned: 5000, spent: 0 } }, owned: ['penka'] });
+
+  test('прогресс аккаунта не затирается, а сводится с тем, что наиграно без входа', async () => {
+    const guest = new Cloud(), store = await visit(storage(), guest), account = inAccount();
+    let news = 0;
+    store.onNews(() => news++);
+    await earn(store, 100);
+    const { writes } = guest;
+    guest.dialog.opened();
+    guest.account = account;
+    await earn(store, 10); // облако читали только что, но уже не это
+    mock.timers.tick(MINUTE);
+    await settled();
+    assert.deepEqual([guest.writes, account.writes, account.reads], [writes, 0, 0]); // пока идёт выбор, молчим
+    guest.dialog.closed();
+    await settled();
+    assert.equal(store.load('coins'), 5110);
+    assert.equal(news, 1);
+    assert.equal(account.data.coins, 5110);
+    assert.deepEqual(account.data.owned, ['penka']);
+    assert.equal(guest.writes, writes);
+  });
+
+  test('браузер ничего не хранит: его счёт не путается с таким же счётом аккаунта и не прибавляется дважды', async () => {
+    const enter = async (drams, purse) => {
+      const guest = new Cloud(), store = await visit(closed, guest);
+      for (const n of drams) await earn(store, n);
+      guest.dialog.opened();
+      guest.account = new Cloud({ synced: true, savedAt: 1, coins: purse.earned - purse.spent, purse: { guest: purse } });
+      guest.dialog.closed();
+      await settled();
+      await earn(store, 1);
+      assert.equal(guest.account.data.coins, store.load('coins'));
+      return store.load('coins');
+    };
+    assert.equal(await enter([300], { earned: 5000, spent: 0 }), 5001); // игрок выбрал прогресс аккаунта
+    assert.equal(await enter([600, -600], { earned: 5000, spent: 0 }), 5001);
+    assert.equal(await enter([300], { earned: 300, spent: 0 }), 301); // игрок перенёс в аккаунт прогресс, наигранный без входа
+  });
+
+  test('в аккаунте старое сохранение без счетов: остаётся больший кошелёк', async () => {
+    const guest = new Cloud(), phone = storage(), store = await visit(phone, guest);
+    await earn(store, 10);
+    guest.dialog.opened();
+    assert.equal(saved(phone, 'synced'), false);
+    guest.account = new Cloud({ synced: true, savedAt: 1, coins: 5000 });
+    guest.dialog.closed();
+    await settled();
+    assert.equal(store.load('coins'), 5000);
+  });
+
+  test('ответ прежнего облака, пришедший после входа, ничего не решает', async () => {
+    const guest = new Cloud(), store = await visit(storage(), guest), account = inAccount();
+    await earn(store, 100);
+    mock.timers.tick(MINUTE);
+    guest.delay = 1000;
+    const sent = earn(store, 10); // давно не читали: сначала спросит прежнее облако
+    await settled();
+    guest.dialog.opened();
+    guest.account = account;
+    guest.dialog.closed();
+    mock.timers.tick(1000);
+    await sent;
+    assert.equal(account.writes, 0);
+    mock.timers.tick(0);
+    await settled();
+    assert.equal(account.data.coins, 5110);
   });
 });
 

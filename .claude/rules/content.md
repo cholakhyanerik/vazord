@@ -41,6 +41,10 @@ Recipes for a new character, place or map: the `add-content` skill.
 - "Reach" missions belong to the free centre map, and their distance is the start of a place on it.
 - Words use Armenian capitals only; the letters are single code points.
 
+## Not in the game (D-013)
+- Nothing about religion (churches, mosques, khachkars, crosses), politics, alcohol or tobacco: no building, sign, word or picture.
+  Yandex Games refuses such a game. No brands either.
+
 ## Places
 - Light on a building is baked for one side of the street, so `side` cannot be flipped. Landmarks on one side must not overlap.
 - The order and the compass directions are real: Ararat is visible only when running south.

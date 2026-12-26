@@ -21,6 +21,8 @@ paths:
 - HUD text is written only when it changes (`put`).
 
 ## Pitfalls
+- The field is not always the window: on a very wide screen `body` is narrower. Measure `#view`, not `innerWidth`; `position: fixed`
+  is counted from `body`, because it has `contain: layout`. Its overflow is `clip`: `hidden` would scroll after the focus.
 - The world bends in the vertex shader. Every new material on the street goes through `bendy()`, and its mesh needs
   `frustumCulled = false`: the usual visibility check does not know about the bend.
 - Pictures of the city already hold their light: `MeshBasicMaterial` with `toneMapped: false`.
@@ -34,5 +36,6 @@ paths:
 - Colours are the tokens in `:root` of `style.css`: pomegranate for the main action, gold for drams, lime for sheets, ink for text.
 - Titles use Unbounded, text uses Rubik, Armenian uses Noto Sans Armenian. Fonts are local files.
 - One main button (`.go`) on a screen; gold is for paying or watching an ad. Buttons are at least 44 px high where space allows.
-- Every screen works in portrait, landscape and on a low phone (the three media queries at the end of `style.css`).
+- Every screen works in portrait, landscape and on a low phone (the media queries at the end of `style.css`), from 320×568 and
+  568×320 up. Armenian words are the longest: check them first.
 - Icons without text have a translated `data-label`; focus is visible; `prefers-reduced-motion` is respected.

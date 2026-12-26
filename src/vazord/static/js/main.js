@@ -38,6 +38,15 @@ const LOCALES = { ru: 'ru-RU', hy: 'hy-AM', en: 'en-US' };
 /** Число так, как его пишут на выбранном языке; без digits — целое. */
 const number = (n, digits = 0) => (digits ? n : Math.floor(n)).toLocaleString(LOCALES[language], { maximumFractionDigits: digits });
 
+/** Подписи на странице: видны сразу, пока улица ещё грузится. */
+function label() {
+  document.documentElement.lang = language;
+  document.title = t('title');
+  for (const node of document.querySelectorAll('[data-t]')) node.textContent = t(node.dataset.t);
+  for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', t(node.dataset.label));
+}
+label();
+
 // ---------- мир ----------
 let stage;
 try {
@@ -147,9 +156,9 @@ function drawMenu() {
 
 /** Персонаж стоит ровно над панелью этого экрана, а на широком — справа от неё. */
 function standOn(name) {
-  const sheet = document.querySelector(`#${name} .sheet`).getBoundingClientRect();
-  stage.floorAt = (sheet.top - 26) / innerHeight;
-  stage.sideAt = sheet.right / innerWidth;
+  const sheet = document.querySelector(`#${name} .sheet`).getBoundingClientRect(), field = $('view').getBoundingClientRect();
+  stage.floorAt = (sheet.top - 26 - field.top) / field.height;
+  stage.sideAt = (sheet.right - field.left) / field.width;
 }
 
 const panels = new Panels({
@@ -215,9 +224,7 @@ function turnHero(step) {
 }
 
 function translate() {
-  document.documentElement.lang = language;
-  for (const node of document.querySelectorAll('[data-t]')) node.textContent = t(node.dataset.t);
-  for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', t(node.dataset.label));
+  label();
   $('languages').replaceChildren(...Object.entries(content.languages).map(([code, name]) => {
     const button = document.createElement('button');
     button.textContent = name;
@@ -389,7 +396,9 @@ $('chance-pay').onclick = () => {
 };
 $('chance-ad').onclick = async () => {
   chanceLeft = Infinity; // пока идёт реклама, время стоит
-  if (await ads.show('revive')) {
+  const watched = await ads.show('revive');
+  if (screen !== 'chance') return; // страницу закрывали, и забег уже засчитан
+  if (watched) {
     adRevive = true;
     goOn();
   } else chanceLeft = CHANCE_TIME;
@@ -545,6 +554,12 @@ listen($('view'), (action) => {
 });
 addEventListener('visibilitychange', () => document.hidden && pause());
 addEventListener('blur', pause);
+// Страницу закрыли или обновили посреди забега: собранное не пропадает. true — раньше, чем store.js отправит всё в облако
+addEventListener('pagehide', () => {
+  if (!['run', 'pause', 'chance'].includes(screen)) return;
+  setScreen('pause'); // из меню забег не засчитается второй раз, если браузер вернёт эту же страницу
+  toMenu();
+}, true);
 addEventListener('contextmenu', (event) => !event.target.closest?.('input') && event.preventDefault());
 
 // Площадка просит замереть: реклама, другая вкладка, свёрнутое окно

@@ -47,12 +47,15 @@ const checked = (data) => known(Object.entries(PROGRESS).map(([key, check]) => [
 const memory = {}; // прогресс этой вкладки: он же уходит в облако и заменяет закрытое хранилище
 const written = {}; // ключ → последний записанный текст: по нему видно, что изменилось
 let device = 'guest'; // имя счёта в кошельке; у браузеров, которые ничего не запоминают, оно общее
+let forgetful = false; // этот браузер ничего не запоминает, и счёт guest вкладка начала с нуля
 let cloud = null;
 let timer = null;
 let unsent = false; // здесь есть то, чего нет в облаке
 let meeting = null; // чтение, которое ещё идёт
 let askedAt = 0; // когда облако спрашивали в последний раз
 let readAt = 0; // когда оно в последний раз ответило
+let choosing = false; // игрок вошёл в аккаунт и выбирает, какой прогресс оставить
+let accounted = 0; // сколько раз аккаунт менялся
 let news = () => {};
 
 // Раньше игра называлась Vazir: забираем прогресс, сохранённый под старым именем
@@ -162,6 +165,7 @@ function meet() {
 
 async function ask() {
   askedAt = Date.now();
+  const whose = accounted;
   let data;
   try {
     data = await cloud.readCloud();
@@ -170,9 +174,11 @@ async function ask() {
     later(READ_EVERY); // не прочитав, не пишем: можно затереть чужое
     return;
   }
+  if (whose !== accounted) return later(0); // это ответ прежнего аккаунта
   // пока облако отвечало, игра могла сохранить новое, поэтому сводим с тем, что есть сейчас
-  const before = JSON.stringify(memory), met = readAt > 0;
-  Object.assign(memory, merge(memory, isObject(data) ? checked(data) : {}, met), { synced: true });
+  const before = JSON.stringify(memory), met = readAt > 0, theirs = isObject(data) ? checked(data) : {};
+  if (!met) joinGuest(theirs.purse?.guest);
+  Object.assign(memory, merge(memory, theirs, met), { synced: true });
   readAt = Date.now();
   for (const [key, value] of Object.entries(memory)) put(key, value);
   // без новостей не пишем: там могут играть прямо сейчас
@@ -188,12 +194,33 @@ async function ask() {
 
 /** Сверяется с облаком, если давно его не читали, и отправляет то, чего в нём нет. */
 async function sync() {
+  if (choosing) return;
   if (!fresh()) await meet();
   if (unsent && fresh()) write();
 }
 
 /** Отправить накопленное сейчас: например, в конце забега. */
 export const send = async () => unsent && sync();
+
+/** Аккаунт сменился, и облако теперь другое. Пока игрок выбирает прогресс, молчим; потом читаем заново и только тогда пишем. */
+function changeAccount(open) {
+  choosing = open;
+  accounted++;
+  askedAt = readAt = 0;
+  put('synced', memory.synced = false); // этого облака устройство ещё не видело
+  sync();
+}
+
+/**
+ * Счёт guest один на все браузеры, которые ничего не запоминают, и по большему числу его сводят, только пока облако то же.
+ * До первого ответа облака вкладка считала с нуля: это прибавка. После входа в аккаунт верен счёт прогресса, который выбрал игрок.
+ */
+function joinGuest(theirs) {
+  const mine = memory.purse?.guest;
+  if (!forgetful || !mine || !theirs) return;
+  const guest = accounted ? theirs : { earned: mine.earned + theirs.earned, spent: mine.spent + theirs.spent };
+  memory.purse = { ...memory.purse, guest };
+}
 
 /** Страница закрывается, ответа облака уже не дождаться. Прогресс лежит в браузере; если он ничего не хранит — пишем как есть. */
 function leave() {
@@ -268,11 +295,13 @@ function nameDevice() {
 export async function connectCloud(platform) {
   device = nameDevice();
   const mine = known(Object.keys(PROGRESS).map((key) => [key, load(key)]));
+  forgetful = device === 'guest' && !mine.purse?.guest;
   // сумма записывается раньше счёта: если на него не хватило места, верна она
   if (mine.purse && mine.coins !== undefined && accounts(mine)) mine.purse = settle(mine.purse, mine.coins, device);
   Object.assign(memory, mine);
   if (!platform.hasCloud) return; // и synced не ставим: SDK мог не ответить, а в облаке прогресс есть
   cloud = platform;
+  cloud.onAccount(changeAccount);
   await meet();
   if (unsent) later(SEND_EVERY);
   addEventListener('pagehide', leave);
